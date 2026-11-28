@@ -1,0 +1,52 @@
+{
+  "strategy": "达利欧全天候策略_v6_1亿全期货加货币生息",
+  "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=0a11dcbf6cd79828c747d9ec853b40d6",
+  "strategy_editor_url": "https://www.joinquant.com/algorithm/index/edit?algorithmId=61e49833d7e9d05d8c3620beb5330efb",
+  "benchmark": "沪深300",
+  "configured_start_date": "2020-01-01",
+  "configured_end_date": "2026-11-27",
+  "first_trading_date": "2020-01-02",
+  "last_trading_date": "2026-11-27",
+  "initial_capital_cny": 100000000,
+  "metrics": {
+    "trading_days": 1673,
+    "benchmark_volatility": 0.18848190691384,
+    "algorithm_volatility": 0.1063826551745,
+    "treasury_return": 0.27627397260274,
+    "algorithm_return": 2.2085970506735,
+    "benchmark_return": -0.0081814586801705,
+    "annual_algo_return": 0.19030914397689,
+    "annual_bm_return": -0.0012268484918052,
+    "sharpe": 1.412910250551,
+    "excess_return_sharpe": "0.855",
+    "sortino": 1.8469768308133,
+    "information": 1.0807695546294,
+    "beta": 0.21724030712265,
+    "alpha": 0.15926527720495,
+    "excess_return": 2.2350645980098,
+    "avg_excess_return": "0.08%",
+    "max_drawdown": 0.14800015335929,
+    "max_drawdown_period": [
+      "2020-02-21",
+      "2020-03-19"
+    ],
+    "excess_return_max_drawdown": "28.18%",
+    "excess_return_max_drawdown_period": [
+      "2020-02-03",
+      "2021-02-10"
+    ],
+    "max_leverage": 0,
+    "period_label": "2026-11",
+    "__version": 101,
+    "win_ratio": 0.64688427299703,
+    "profit_loss_ratio": 2.2083766351307,
+    "win_count": 436,
+    "lose_count": 238,
+    "day_win_ratio": 0.54393305439331,
+    "avg_trade_return": -0.43695457856258,
+    "avg_position_days": 41.374655647383,
+    "turnover_rate": 0.067636210038449,
+    "report_done_seconds": 98.11149930954,
+    "report_done_cpu_seconds": 76.32
+  }
+}
