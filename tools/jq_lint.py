@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+JoinQuant (聚宽) strategy pre-flight static linter.
+Catches JoinQuant cloud environment pitfalls locally in <0.1s before running a backtest.
+
+Usage:
+    python3 tools/jq_lint.py <strategy.py> [--strict]
+
+Exit codes:
+    0: No ERRORs (may have WARN/INFO unless --strict)
+    1: One or more ERRORs (or WARNs under --strict)
+"""
+import ast
+import re
+import sys
+from pathlib import Path
+
+
+def lint_file(path: Path):
+    errors = []
+    warnings = []
+
+    src = path.read_text(encoding="utf-8")
+
+    # 1. Syntax check
+    try:
+        tree = ast.parse(src, filename=str(path))
+    except SyntaxError as e:
+        errors.append(f"L{e.lineno}: SyntaxError: {e.msg}")
+        return errors, warnings
+
+    # 2. Check initialize(context)
+    top_funcs = {
+        node.name
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef)
+    }
+    if "initialize" not in top_funcs:
+        errors.append("Missing required JoinQuant entrypoint `def initialize(context):`")
+
+    # 3. Check `from jqdata import *` shadowing built-in `sum()` with `numpy.sum`
+    has_jqdata_star = False
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == "jqdata":
+            if any(alias.name == "*" for alias in node.names):
+                has_jqdata_star = True
+                break
+
+    if has_jqdata_star:
+        # Check if user explicitly restored built-in sum (e.g. `sum = builtins.sum` or `from builtins import sum`)
+        restored_sum = bool(
+            re.search(r"from\s+builtins\s+import\s+.*\bsum\b", src)
+            or re.search(r"^\s*sum\s*=\s*builtins\.sum\b", src, re.M)
+        )
+        if not restored_sum:
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "sum":
+                    if node.args:
+                        arg0 = node.args[0]
+                        # sum(d.values()) / sum(d.keys()) -> guaranteed TypeError under numpy.sum!
+                        if (
+                            isinstance(arg0, ast.Call)
+                            and isinstance(arg0.func, ast.Attribute)
+                            and arg0.func.attr in ("values", "keys")
+                        ):
+                            errors.append(
+                                f"L{node.lineno}: `sum(...{arg0.func.attr}())` fails under `from jqdata import *` "
+                                "(numpy.sum shadows Python built-in sum). Use `builtins.sum(...)` instead."
+                            )
+                        elif isinstance(arg0, ast.GeneratorExp):
+                            warnings.append(
+                                f"L{node.lineno}: `sum(<generator>)` may trigger numpy.sum deprecation/error under "
+                                "`from jqdata import *`. Prefer `builtins.sum(...)`."
+                            )
+
+    # 4. Multi-account index_futures margin check
+    if "index_futures" in src:
+        if "futures_margin_rate" not in src:
+            warnings.append(
+                "Uses `index_futures` without `set_option('futures_margin_rate', ...)`: "
+                "JoinQuant defaults to 15% margin (too high for Treasury futures T/TF/TL ~2%-3.5%)."
+            )
+
+    # 5. transfer_cash without transferable_cash check
+    if "transfer_cash(" in src and "transferable_cash" not in src:
+        warnings.append(
+            "Calls `transfer_cash(...)` without checking `transferable_cash`, which may fail on unsettled funds."
+        )
+
+    # 6. MMF (511880 / 511990) cost modeling check
+    if ("511880.XSHG" in src or "511990.XSHG" in src) and "FixedSlippage" not in src:
+        warnings.append(
+            "Trades money-market ETF (`511880`/`511990`) without explicit `FixedSlippage` (`ref=...`): "
+            "default ETF slippage can wipe out MMF interest."
+        )
+
+    # 7. avoid_future_data reminder
+    if "avoid_future_data" not in src:
+        warnings.append(
+            "Missing `set_option('avoid_future_data', True)` (recommended to prevent look-ahead bias)."
+        )
+
+    return errors, warnings
+
+
+def main():
+    args = sys.argv[1:]
+    strict = "--strict" in args
+    files = [a for a in args if not a.startswith("--")]
+    if not files:
+        print("Usage: python3 tools/jq_lint.py <strategy.py> [--strict]", file=sys.stderr)
+        sys.exit(2)
+
+    total_errors = 0
+    total_warnings = 0
+    for f in files:
+        p = Path(f)
+        if not p.exists():
+            print(f"[ERROR] File not found: {f}", file=sys.stderr)
+            total_errors += 1
+            continue
+        errors, warnings = lint_file(p)
+        total_errors += len(errors)
+        total_warnings += len(warnings)
+        if not errors and not warnings:
+            print(f"[OK] {p.name}: 0 errors, 0 warnings")
+        else:
+            for e in errors:
+                print(f"[ERROR] {p.name}: {e}")
+            for w in warnings:
+                print(f"[WARN]  {p.name}: {w}")
+
+    if total_errors > 0 or (strict and total_warnings > 0):
+        sys.exit(1)
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
