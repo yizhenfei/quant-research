@@ -207,7 +207,8 @@ def candidates(context, snap, held):
         avg = volume[-MA_DAYS:].mean()
         if bias >= BIAS_THRESHOLD or not (g.normal or g.panic_turn or (bias < -0.14 and g.index_stable)):
             continue
-        if (close[-3:] / close[-4:-1] <= 0.92).any():
+        if ((close[-3:] / close[-4:-1] <= 0.92) & (close[-3:] < rows.open.values[-3:])
+                & (volume[-3:] > avg)).any():
             continue
         if (volume[-3:].min() < VOL_SHRINK_RATIO * avg and volume[-1] < avg
                 and close[-1] > rows.open.iloc[-1] and close[-1] > close[-2]

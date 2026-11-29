@@ -28,7 +28,6 @@ const STORAGE_STATE = '/Users/zuoyiwei/.antigravity-chrome-profile/storage-state
 const CHROME_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const BASE_URL = 'https://www.joinquant.com';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-const METRIC_LABELS = ['策略收益', '策略年化收益', '超额收益', '基准收益', '阿尔法', '贝塔', '夏普比率', '最大回撤', '胜率', '盈亏比'];
 
 function parseArgs(argv) {
   const cmd = argv[0];
@@ -124,13 +123,13 @@ async function openEditor(page, editorUrl, mark) {
 }
 
 async function updateSettings(page, { start, end, capital, frequency }, mark) {
-    if (frequency) {
-      if (!['day', 'minute'].includes(frequency)) throw new Error('Expected --frequency day or minute');
-      await page.locator('#frequency').evaluate((input, value) => {
-        input.value = value;
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-      }, frequency);
-    }
+  if (frequency) {
+    if (!['day', 'minute'].includes(frequency)) throw new Error('Expected --frequency day or minute');
+    await page.locator('#frequency').evaluate((input, value) => {
+      input.value = value;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, frequency);
+  }
 
   if (!start && !end && !capital) return;
   const res = await page.evaluate(({ start, end, capital }) => {
@@ -281,15 +280,18 @@ async function readMetrics(backtestId, { wait, timeoutSec }, mark) {
         jqApiGet(cookies, backtestId, '/algorithm/backtest/stats', { backtestId }),
       ]);
       const state = result?.data?.result || {};
-      metrics = extractMetrics({ ...state, ...stats?.data });
-      if (/^(failed|failure|error|cancelled|aborted|回测失败)$/i.test(String(state.status))) {
+      const status = String(state.status ?? result?.data?.state ?? '');
+      metrics = { ...extractMetrics(state), ...extractMetrics(state.metrics || {}), ...extractMetrics(stats?.data || {}) };
+      if (/^(failed|failure|error|cancelled|aborted|回测失败)$/i.test(status)) {
         return { backtestId, url, status: 'failed', metrics };
       }
-      if ((metrics['策略收益'] || metrics['策略年化收益']) && metrics['最大回撤']) {
+      const complete = /^(2|done|success|completed|finished|完成)$/i.test(status);
+      const coreMetrics = (metrics['策略收益'] || metrics['策略年化收益']) && metrics['最大回撤'];
+      if (coreMetrics || (complete && Object.keys(metrics).length && !wait)) {
         mark('Metrics ready', backtestId);
         return { backtestId, url, status: 'done', metrics };
       }
-      if (!wait) return { backtestId, url, status: 'running', metrics };
+      if (!wait) return { backtestId, url, status: complete ? 'finalizing' : 'running', metrics };
     } catch (err) {
       if (!wait) throw err;
       mark('Retrying metrics request', err.message);
@@ -365,7 +367,7 @@ async function jqApiGet(cookieHeader, backtestId, apiPath, params = {}) {
     process.exit(2);
   }
   const text = await resp.text();
-  if (/CAPTCHA_REQUIRED|geetest_widget|滑动验证|人机验证/i.test(text) && !apiPath.endsWith('/log')) {
+  if (/^\s*</.test(text) && /geetest_widget|滑动验证|人机验证/i.test(text)) {
     console.error('CAPTCHA_REQUIRED');
     process.exit(3);
   }
@@ -374,7 +376,12 @@ async function jqApiGet(cookieHeader, backtestId, apiPath, params = {}) {
     process.exit(2);
   }
   const payload = JSON.parse(text);
-  if ([payload?.msg, payload?.message, payload?.code].includes('LOGIN_REQUIRED')) {
+  const markers = [payload?.msg, payload?.message, payload?.code, payload?.status];
+  if (markers.includes('CAPTCHA_REQUIRED')) {
+    console.error('CAPTCHA_REQUIRED');
+    process.exit(3);
+  }
+  if (markers.includes('LOGIN_REQUIRED')) {
     console.error('LOGIN_REQUIRED');
     process.exit(2);
   }
@@ -690,7 +697,7 @@ async function cmdRun(opts) {
   }
 
   let exported = null;
-  if (opts.export && backtestId && !opts['no-wait']) {
+  if (opts.export && backtestId && result.status === 'done') {
     exported = await exportBacktestData(backtestId, opts.export, mark);
   }
   const totalSec = mark('Total wall-clock time');
@@ -776,7 +783,7 @@ async function cmdCreate(opts) {
     const algorithmId = m[1];
     mark('Created strategy', `algorithmId=${algorithmId}`);
 
-    await editorPage.locator('.algo-title').click();
+    await editorPage.locator('.algo-title').evaluate(el => el.click());
     await editorPage.locator('#title-box').fill(opts.name);
     await editorPage.locator('#title-box').press('Tab');
     await editorPage.waitForFunction(name => document.querySelector('.algo-title')?.textContent.trim() === name, opts.name);
