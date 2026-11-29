@@ -292,8 +292,10 @@ def fetch_return_series(codes, end_date, lookback_days):
             arr[~np.isfinite(arr)] = np.nan
             if code.endswith('.CCFX'):
                 # 过滤主力连续合约换月当天的异常跳空点（国债期货单日涨跌停板为2%~3.5%）
-                valid_mask = np.isfinite(arr)
-                arr[valid_mask & (np.abs(arr) > 0.04)] = np.nan
+                valid_idx = np.where(np.isfinite(arr))[0]
+                if len(valid_idx) > 0:
+                    bad = valid_idx[np.abs(arr[valid_idx]) > 0.04]
+                    arr[bad] = np.nan
             series_map[code] = arr
         else:
             series_map[code] = np.full(lookback_days, np.nan)
