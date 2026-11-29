@@ -1,0 +1,34 @@
+﻿metric,value
+trading_days,1673
+benchmark_volatility,0.18848190691384
+algorithm_volatility,0.062670715915202
+treasury_return,0.27627397260274
+algorithm_return,0.39370159245999
+benchmark_return,-0.0081814586801685
+annual_algo_return,0.050856957012485
+annual_bm_return,-0.001226848491805
+sharpe,0.17323812013214
+excess_return_sharpe,0.091
+sortino,0.24193622004856
+information,0.39352723978322
+beta,0.30873948778186
+alpha,0.023585313098705
+excess_return,0.40519816316941
+avg_excess_return,0.02%
+max_drawdown,0.078970756781212
+max_drawdown_period,"[""2026-05-13"", ""2026-11-25""]"
+excess_return_max_drawdown,27.21%
+excess_return_max_drawdown_period,"[""2020-03-23"", ""2021-02-10""]"
+max_leverage,0
+period_label,2026-11
+__version,101
+win_ratio,0.90196078431373
+profit_loss_ratio,40.600140960545
+win_count,46
+lose_count,5
+day_win_ratio,0.52301255230126
+avg_trade_return,0.38893442831605
+avg_position_days,1670.7142857143
+turnover_rate,0.00061251555798421
+report_done_seconds,38.291477918625
+report_done_cpu_seconds,32.34

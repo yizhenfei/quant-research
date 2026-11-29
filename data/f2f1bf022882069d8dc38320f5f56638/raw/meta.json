@@ -1,0 +1,13 @@
+{
+ "backtestId": "f2f1bf022882069d8dc38320f5f56638",
+ "sourceUrl": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=f2f1bf022882069d8dc38320f5f56638",
+ "collectedAt": "2026-11-28 15:48:05",
+ "runTime": {
+  "startTime": "2020-01-01 00:00:00",
+  "endTime": "2026-11-27 23:59:59",
+  "addTime": "2026-11-28 14:04:24",
+  "runStartTime": "2026-11-28 14:04:28",
+  "needSeconds": 32.34,
+  "status": "2"
+ }
+}

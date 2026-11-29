@@ -1,0 +1,17 @@
+{
+ "data": {
+  "startTime": "2020-01-01 00:00:00",
+  "endTime": "2026-11-27 23:59:59",
+  "addTime": "2026-11-28 14:04:24",
+  "cancelTime": "0000-00-00 00:00:00",
+  "currentTime": "2026-11-28 15:47:49",
+  "runStartTime": "2026-11-28 14:04:28",
+  "needSeconds": 32.34,
+  "untilNowSec": "00分32秒",
+  "creditsLog": [],
+  "status": "2"
+ },
+ "status": "0",
+ "code": "00000",
+ "msg": ""
+}

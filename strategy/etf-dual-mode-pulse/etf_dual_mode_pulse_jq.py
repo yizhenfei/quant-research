@@ -1,31 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-多资产宽基 ETF「顺势急跌 + 恐慌极值」双模脉冲策略（聚宽版）
+多资产宽基 ETF「顺势急跌 + 恐慌极值」双模脉冲策略（聚宽版 — 纯 A 股四大宽基单变量实验版）
 
 策略核心思路：
-    在低相关的 8 只高流动性核心宽基/商品 ETF 池中捕捉极短线超跌均值回归，
-    闲置资金全部停泊在国债 ETF 中获取稳健底仓收益。
+    聚焦纯 A 股四大核心宽基 ETF（沪深300、中证500、中证1000、创业板），
+    不配国债底仓（纯躺现金），严格单变量验证各项交易直觉改进。
 
-标的池：
-    - 权益/商品进攻池（8只）：
-        沪深300 (510300.XSHG)、中证500 (510500.XSHG)、中证1000 (512100.XSHG)、
-        创业板 (159915.XSHE)、红利ETF (510880.XSHG)、纳指ETF (513100.XSHG)、
-        标普500 (513500.XSHG)、黄金ETF (518880.XSHG)
-    - 闲置停泊底仓：
-        10年期国债ETF (511260.XSHG)，若未上市则自动回退至5年期国债ETF (511010.XSHG)
-
-双模入场规则（严格基于截至昨日收盘的前复权数据，次日开盘执行，无未来函数）：
-    - 模式一（上升趋势急跌回调）：Close > MA(120) 且 Wilder RSI(2) < 10
-    - 模式二（下降趋势极端恐慌）：Close <= MA(120) 且 Z-Score(20) < -2.3 且 Wilder RSI(2) < 5
-    - 槽位冲突排序：按 RSI(2) 升序（越超卖越优先），次按 Z-Score(20) 升序
-
-快进快出离场规则（次日开盘执行）：
-    - 止盈：昨日收盘价站上 5 日均线（Close > MA(5)）
-    - 时间止损：持有满 8 个交易日仍未站上 MA(5)，无条件清仓回债
-
-仓位管理：
-    - 最多同时持有 3 只进攻 ETF，每槽位分配约 33% 总资产（保留 0.5% 现金缓冲）
-    - 剩余闲置资金全部停泊在国债 ETF 中
+单变量实验开关：
+    - MODE2_REQUIRE_STABILIZE:
+        False = 基线（次日开盘直接买）
+        True  = 实验A（3日内出现过模式二恐慌极值，且昨日收阳止跌 Close > Open 且 Close <= MA5）
+    - MODE1_EXIT_MODE:
+        'ma5'        = 基线（Close > MA5 止盈，8日时间止损）
+        'ma10'       = 实验B1（仅把模式一止盈抬高到 Close > MA10，8日时间止损不变）
+        'trend_ma20' = 实验B2（模式一趋势波段出场：未站上MA5前保留8日时间止损；一旦站上MA5激活保本止损并转为 Close < MA20 趋势离场）
 """
 
 from jqdata import *
@@ -36,28 +24,27 @@ import numpy as np
 # 策略参数配置区
 # ==============================================================================
 
-# 进攻 ETF 池（8只核心高流动性宽基/商品 ETF）
+# 进攻 ETF 池（剔除创业板，聚焦纯 A 股大中小盘三大核心宽基）
 OFFENSIVE_ETFS = [
     '510300.XSHG',  # 沪深300ETF
     '510500.XSHG',  # 中证500ETF
     '512100.XSHG',  # 中证1000ETF
-    '159915.XSHE',  # 创业板ETF
-    '510880.XSHG',  # 红利ETF
-    '513100.XSHG',  # 纳指ETF
-    '513500.XSHG',  # 标普500ETF
-    '518880.XSHG',  # 黄金ETF
 ]
 
-# 闲置停泊底仓（按优先级选择已上市标的）
-SAFE_HAVEN_ETFS = [
-    '511260.XSHG',  # 10年期国债ETF (2017-08-24 上市)
-    '511010.XSHG',  # 5年期国债ETF (2013-03-25 上市，回退用)
-]
+# 闲置停泊底仓（空列表 = 纯躺现金，纯粹检验策略自身收益）
+SAFE_HAVEN_ETFS = []
+
+# 单变量实验开关
+MODE2_REQUIRE_STABILIZE = True   # 锁定实验A：模式二右侧收阳止跌确认
+MODE2_PANIC_LOOKBACK = 3         # 模式二恐慌极值回看窗口（含昨日，3个交易日）
+MODE1_EXIT_MODE = 'ma5'          # 锁定 MA(5) 快进快出
 
 # 指标参数
 MA_TREND_WINDOW = 120     # 长期趋势均线周期
-MA_EXIT_WINDOW = 5        # 止盈均线周期
-BB_WINDOW = 20            # 布林带 Z-Score 周期
+MODE1_MA5_WINDOW = 5      # 5日均线
+MODE1_MA10_WINDOW = 10    # 10日均线
+MODE2_EXIT_WINDOW = 5     # 模式二止盈均线周期（已验证 MA5 优于 MA10）
+BB_WINDOW = 20            # 布林带 Z-Score / MA20 周期
 RSI_PERIOD = 2            # 极短周期 RSI
 RSI_CALC_BARS = 60        # 计算 Wilder RSI 的历史长度（保证平滑收敛）
 
@@ -67,8 +54,8 @@ MODE2_ZSCORE_THRESHOLD = -2.3  # 模式二：Close <= MA(120) 且 Z-Score(20) < 
 MODE2_RSI_THRESHOLD = 5.0      # 模式二：且 RSI(2) < 5
 
 # 离场与仓位参数
-MAX_HOLD_DAYS = 8         # 时间止损：持有满 8 个交易日未站上 MA(5) 则次日开盘清仓
-MAX_SLOTS = 3             # 最大同时持仓进攻 ETF 数量
+MAX_HOLD_DAYS = 8         # 时间止损：持有满 8 个交易日未达止盈条件则次日开盘清仓
+MAX_SLOTS = 2             # 集中仓位：最多同时持仓 2 只（每槽位 50% 仓位）
 CASH_BUFFER_RATIO = 0.005 # 现金缓冲比例（0.5%）
 MIN_TRADE_VALUE = 2000.0  # 最小调仓金额（元）
 
@@ -78,18 +65,13 @@ COMMISSION_RATE = 0.0002  # ETF 佣金万二
 MIN_COMMISSION = 5.0      # 最低佣金 5 元
 SLIPPAGE_RATE = 0.001     # 比例滑点 0.1%
 
-VERBOSE_LOG = False
-
 
 # ==============================================================================
 # 指标计算辅助函数
 # ==============================================================================
 
 def calc_wilder_rsi(closes, period=2):
-    """
-    计算标准 Wilder 平滑 RSI（与 TA-Lib / Connors RSI(2) 定义一致）。
-    输入 closes 为按时间升序排列的一维数组，长度应远大于 period。
-    """
+    """计算标准 Wilder 平滑 RSI。"""
     if len(closes) < period + 1:
         return np.nan
 
@@ -112,53 +94,78 @@ def calc_wilder_rsi(closes, period=2):
 
 
 def get_etf_indicators(code):
-    """
-    基于截至昨日收盘的前复权日线数据，计算 MA(120)、MA(5)、Z-Score(20) 与 RSI(2)。
-    若历史数据不足或无效，返回 None。
-    """
-    bars_needed = max(MA_TREND_WINDOW, BB_WINDOW, RSI_CALC_BARS) + 5
+    """基于截至昨日收盘的前复权日线数据，计算 MA(120)/MA(20)/MA(10)/MA(5)、Z-Score(20)、RSI(2) 及近3日模式二恐慌状态。"""
+    bars_needed = max(MA_TREND_WINDOW, BB_WINDOW, RSI_CALC_BARS) + MODE2_PANIC_LOOKBACK + 5
     hist = attribute_history(
         code,
         bars_needed,
         unit='1d',
-        fields=['close'],
+        fields=['open', 'close'],
         skip_paused=True,
         df=False,
         fq='pre',
     )
+    opens = hist.get('open', None)
     closes = hist.get('close', None)
-    if closes is None:
+    if opens is None or closes is None:
         return None
 
+    opens = np.asarray(opens, dtype=float)
     closes = np.asarray(closes, dtype=float)
-    closes = closes[~np.isnan(closes)]
-    if len(closes) < MA_TREND_WINDOW:
+    valid_mask = (~np.isnan(opens)) & (~np.isnan(closes))
+    opens = opens[valid_mask]
+    closes = closes[valid_mask]
+    if len(closes) < MA_TREND_WINDOW + MODE2_PANIC_LOOKBACK:
         return None
 
+    last_open = float(opens[-1])
     last_close = float(closes[-1])
     ma120 = float(np.mean(closes[-MA_TREND_WINDOW:]))
-    ma5 = float(np.mean(closes[-MA_EXIT_WINDOW:]))
+    ma5 = float(np.mean(closes[-MODE1_MA5_WINDOW:]))
+    ma10 = float(np.mean(closes[-MODE1_MA10_WINDOW:]))
+    ma20 = float(np.mean(closes[-BB_WINDOW:]))
 
     bb_slice = closes[-BB_WINDOW:]
-    ma20 = float(np.mean(bb_slice))
     std20 = float(np.std(bb_slice, ddof=0))
-    if std20 <= 1e-9:
-        zscore20 = 0.0
-    else:
-        zscore20 = (last_close - ma20) / std20
+    zscore20 = 0.0 if std20 <= 1e-9 else (last_close - ma20) / std20
 
     rsi_slice = closes[-RSI_CALC_BARS:] if len(closes) >= RSI_CALC_BARS else closes
     rsi2 = calc_wilder_rsi(rsi_slice, period=RSI_PERIOD)
     if np.isnan(rsi2):
         return None
 
+    # 检查近 MODE2_PANIC_LOOKBACK 个交易日内（含昨日）是否出现过模式二极端恐慌信号
+    recent_mode2_panic = False
+    for lag in range(MODE2_PANIC_LOOKBACK):
+        end_idx = len(closes) - lag
+        c_slice = closes[:end_idx]
+        if len(c_slice) < MA_TREND_WINDOW:
+            continue
+        c_val = float(c_slice[-1])
+        c_ma120 = float(np.mean(c_slice[-MA_TREND_WINDOW:]))
+        if c_val > c_ma120:
+            continue
+        c_bb = c_slice[-BB_WINDOW:]
+        c_ma20 = float(np.mean(c_bb))
+        c_std20 = float(np.std(c_bb, ddof=0))
+        c_z = 0.0 if c_std20 <= 1e-9 else (c_val - c_ma20) / c_std20
+        c_rsi_slice = c_slice[-RSI_CALC_BARS:] if len(c_slice) >= RSI_CALC_BARS else c_slice
+        c_rsi2 = calc_wilder_rsi(c_rsi_slice, period=RSI_PERIOD)
+        if not np.isnan(c_rsi2) and c_z < MODE2_ZSCORE_THRESHOLD and c_rsi2 < MODE2_RSI_THRESHOLD:
+            recent_mode2_panic = True
+            break
+
     return {
+        'open': last_open,
         'close': last_close,
         'ma120': ma120,
         'ma5': ma5,
+        'ma10': ma10,
         'ma20': ma20,
         'zscore20': zscore20,
         'rsi2': rsi2,
+        'recent_mode2_panic': recent_mode2_panic,
+        'is_bull_bar': last_close > last_open,
     }
 
 
@@ -214,19 +221,34 @@ def initialize(context):
     )
     set_slippage(PriceRelatedSlippage(SLIPPAGE_RATE), type='fund')
 
-    # 记录每只已持仓进攻 ETF 的持仓状态：{code: {'hold_days': int, 'mode': int, 'entry_price': float}}
     g.pos_meta = {}
 
-    # 统计信息
     g.stats = {
         'mode1_entries': 0,
         'mode2_entries': 0,
         'take_profit_exits': 0,
+        'breakeven_exits': 0,
         'time_stop_exits': 0,
         'mode1_wins': 0,
         'mode1_closed': 0,
+        'mode1_tp': 0,
+        'mode1_be': 0,
+        'mode1_ts': 0,
+        'mode1_pnl': 0.0,
+        'mode1_ret_sum': 0.0,
         'mode2_wins': 0,
         'mode2_closed': 0,
+        'mode2_tp': 0,
+        'mode2_ts': 0,
+        'mode2_pnl': 0.0,
+        'mode2_ret_sum': 0.0,
+        'per_etf': {
+            c: {
+                'm1_n': 0, 'm1_w': 0, 'm1_pnl': 0.0,
+                'm2_n': 0, 'm2_w': 0, 'm2_pnl': 0.0,
+            }
+            for c in OFFENSIVE_ETFS
+        },
     }
 
     run_daily(trade_at_open, time='open')
@@ -236,13 +258,11 @@ def trade_at_open(context):
     current_date = context.current_dt.date()
     current_data = get_current_data()
 
-    # 同步持仓元数据，清除已被意外清仓的记录
     for code in list(g.pos_meta.keys()):
         pos = context.portfolio.positions.get(code, None)
         if pos is None or pos.total_amount <= 0:
             del g.pos_meta[code]
 
-    # 计算全部已上市进攻 ETF 的最新指标（严格基于昨日收盘）
     indicators = {}
     for code in OFFENSIVE_ETFS:
         info = get_security_info(code)
@@ -253,8 +273,9 @@ def trade_at_open(context):
             indicators[code] = ind
 
     # ------------------------------------------------------------------
-    # 第一步：检查已持仓进攻 ETF 的离场条件（止盈或时间止损）
+    # 第一步：检查已持仓进攻 ETF 的离场条件
     # ------------------------------------------------------------------
+    exited_today = set()
     for code in list(g.pos_meta.keys()):
         pos = context.portfolio.positions.get(code, None)
         if pos is None or pos.total_amount <= 0:
@@ -264,55 +285,126 @@ def trade_at_open(context):
         meta = g.pos_meta[code]
         ind = indicators.get(code, None)
 
+        open_price = None
+        try:
+            cd = current_data[code]
+            if cd is not None and cd.last_price is not None and not np.isnan(cd.last_price):
+                open_price = float(cd.last_price)
+        except Exception:
+            open_price = None
+
         should_exit = False
         exit_reason = ''
 
-        if ind is not None and ind['close'] > ind['ma5']:
-            should_exit = True
-            exit_reason = 'take_profit'
-        elif meta['hold_days'] >= MAX_HOLD_DAYS:
-            should_exit = True
-            exit_reason = 'time_stop'
+        if meta['mode'] == 1:
+            if MODE1_EXIT_MODE == 'ma5':
+                if ind is not None and ind['close'] > ind['ma5']:
+                    should_exit = True
+                    exit_reason = 'take_profit'
+                elif meta['hold_days'] >= MAX_HOLD_DAYS:
+                    should_exit = True
+                    exit_reason = 'time_stop'
+            elif MODE1_EXIT_MODE == 'ma10':
+                if ind is not None and ind['close'] > ind['ma10']:
+                    should_exit = True
+                    exit_reason = 'take_profit'
+                elif meta['hold_days'] >= MAX_HOLD_DAYS:
+                    should_exit = True
+                    exit_reason = 'time_stop'
+            elif MODE1_EXIT_MODE == 'trend_ma20':
+                # 一旦昨日收盘站上 MA(5) 且高于买入价，进入趋势跟踪状态（保本止损 + 破 MA20 离场）
+                if ind is not None and ind['close'] > ind['ma5'] and ind['close'] > meta['entry_price']:
+                    meta['trend_active'] = True
+
+                if meta.get('trend_active', False):
+                    if ind is not None and ind['close'] < ind['ma20']:
+                        should_exit = True
+                        exit_reason = 'take_profit'
+                    elif (ind is not None and ind['close'] <= meta['entry_price']) or (
+                        open_price is not None and open_price <= meta['entry_price']
+                    ):
+                        should_exit = True
+                        exit_reason = 'breakeven'
+                else:
+                    if meta['hold_days'] >= MAX_HOLD_DAYS:
+                        should_exit = True
+                        exit_reason = 'time_stop'
+        else:
+            # 模式二：MA(5) 止盈 + 8日时间止损
+            if ind is not None and ind['close'] > ind['ma5']:
+                should_exit = True
+                exit_reason = 'take_profit'
+            elif meta['hold_days'] >= MAX_HOLD_DAYS:
+                should_exit = True
+                exit_reason = 'time_stop'
 
         if should_exit:
             if is_tradable(code, current_data, side='sell'):
-                exit_price = current_data[code].last_price
+                shares = pos.total_amount
+                cost_basis = meta['cost_value']
+                cash_before = context.portfolio.available_cash
                 order_target_value(code, 0)
+                cash_after = context.portfolio.available_cash
+                proceeds = cash_after - cash_before
+                if proceeds <= 0 and open_price is not None:
+                    gross = shares * open_price * (1.0 - SLIPPAGE_RATE * 0.5)
+                    comm = max(MIN_COMMISSION, gross * COMMISSION_RATE)
+                    proceeds = gross - comm
+
+                net_pnl = proceeds - cost_basis
+                net_ret = (proceeds / cost_basis - 1.0) if cost_basis > 0 else 0.0
+                is_win = net_pnl > 0
+
                 if exit_reason == 'take_profit':
                     g.stats['take_profit_exits'] += 1
+                elif exit_reason == 'breakeven':
+                    g.stats['breakeven_exits'] += 1
                 else:
                     g.stats['time_stop_exits'] += 1
 
-                is_win = exit_price > meta['entry_price']
+                etf_stat = g.stats['per_etf'].get(code, None)
                 if meta['mode'] == 1:
                     g.stats['mode1_closed'] += 1
+                    g.stats['mode1_pnl'] += net_pnl
+                    g.stats['mode1_ret_sum'] += net_ret
+                    if exit_reason == 'take_profit':
+                        g.stats['mode1_tp'] += 1
+                    elif exit_reason == 'breakeven':
+                        g.stats['mode1_be'] += 1
+                    elif exit_reason == 'time_stop':
+                        g.stats['mode1_ts'] += 1
                     if is_win:
                         g.stats['mode1_wins'] += 1
+                    if etf_stat is not None:
+                        etf_stat['m1_n'] += 1
+                        etf_stat['m1_pnl'] += net_pnl
+                        if is_win:
+                            etf_stat['m1_w'] += 1
                 else:
                     g.stats['mode2_closed'] += 1
+                    g.stats['mode2_pnl'] += net_pnl
+                    g.stats['mode2_ret_sum'] += net_ret
+                    if exit_reason == 'take_profit':
+                        g.stats['mode2_tp'] += 1
+                    elif exit_reason == 'time_stop':
+                        g.stats['mode2_ts'] += 1
                     if is_win:
                         g.stats['mode2_wins'] += 1
+                    if etf_stat is not None:
+                        etf_stat['m2_n'] += 1
+                        etf_stat['m2_pnl'] += net_pnl
+                        if is_win:
+                            etf_stat['m2_w'] += 1
 
-                if VERBOSE_LOG:
-                    log.info(
-                        '[%s] 卖出 %s | 模式%d | 原因=%s | 持仓%d天 | 盈亏=%.2f%%'
-                        % (
-                            current_date,
-                            code,
-                            meta['mode'],
-                            exit_reason,
-                            meta['hold_days'],
-                            (exit_price / meta['entry_price'] - 1.0) * 100.0,
-                        )
-                    )
                 del g.pos_meta[code]
+                exited_today.add(code)
             else:
                 meta['hold_days'] += 1
         else:
             meta['hold_days'] += 1
 
     # ------------------------------------------------------------------
-    # 第二步：筛选双模入场信号（仅针对当前未持有的进攻 ETF）
+    # 第二步：筛选双模入场信号
     # ------------------------------------------------------------------
     held_offensive = set(g.pos_meta.keys())
     free_slots = MAX_SLOTS - len(held_offensive)
@@ -320,7 +412,7 @@ def trade_at_open(context):
 
     if free_slots > 0:
         for code, ind in indicators.items():
-            if code in held_offensive:
+            if code in held_offensive or code in exited_today:
                 continue
             if not is_tradable(code, current_data, side='buy'):
                 continue
@@ -328,17 +420,26 @@ def trade_at_open(context):
             mode = None
             if ind['close'] > ind['ma120'] and ind['rsi2'] < MODE1_RSI_THRESHOLD:
                 mode = 1
-            elif (
-                ind['close'] <= ind['ma120']
-                and ind['zscore20'] < MODE2_ZSCORE_THRESHOLD
-                and ind['rsi2'] < MODE2_RSI_THRESHOLD
-            ):
-                mode = 2
+            elif MODE2_REQUIRE_STABILIZE:
+                # 实验A：近3日出现过模式二极端恐慌，且昨日收阳止跌且尚未站上MA5
+                if (
+                    ind['close'] <= ind['ma120']
+                    and ind['recent_mode2_panic']
+                    and ind['is_bull_bar']
+                    and ind['close'] <= ind['ma5']
+                ):
+                    mode = 2
+            else:
+                if (
+                    ind['close'] <= ind['ma120']
+                    and ind['zscore20'] < MODE2_ZSCORE_THRESHOLD
+                    and ind['rsi2'] < MODE2_RSI_THRESHOLD
+                ):
+                    mode = 2
 
             if mode is not None:
                 candidates.append((ind['rsi2'], ind['zscore20'], code, mode, ind))
 
-        # 槽位不足时，按 RSI(2) 越低越优先（次按 Z-Score(20) 越低越优先）
         candidates.sort(key=lambda x: (x[0], x[1]))
         to_buy = candidates[:free_slots]
     else:
@@ -357,7 +458,6 @@ def trade_at_open(context):
 
         if available_cash < needed_cash:
             shortfall = needed_cash - available_cash
-            # 从当前持有的国债 ETF 中按需赎回
             for bond_code in SAFE_HAVEN_ETFS:
                 if shortfall <= 0:
                     break
@@ -367,43 +467,41 @@ def trade_at_open(context):
                 if not is_tradable(bond_code, current_data, side='sell'):
                     continue
                 bond_val = bpos.value
-                # 多预留 0.3% 覆盖滑点与手续费
                 target_bond_val = max(0.0, bond_val - shortfall * 1.003)
                 if target_bond_val < MIN_TRADE_VALUE:
                     target_bond_val = 0.0
                 order_target_value(bond_code, target_bond_val)
                 shortfall -= (bond_val - target_bond_val)
 
-        # 依次买入新触发信号的进攻 ETF
         for _, _, code, mode, ind in to_buy:
             avail = context.portfolio.available_cash
             buy_val = min(slot_value, avail * 0.998)
             if buy_val < MIN_TRADE_VALUE:
                 continue
+            cash_before = context.portfolio.available_cash
             order_target_value(code, buy_val)
-            entry_price = current_data[code].last_price
-            g.pos_meta[code] = {
-                'hold_days': 1,
-                'mode': mode,
-                'entry_price': entry_price,
-            }
-            if mode == 1:
-                g.stats['mode1_entries'] += 1
-            else:
-                g.stats['mode2_entries'] += 1
-
-            if VERBOSE_LOG:
-                log.info(
-                    '[%s] 买入 %s | 模式%d | RSI2=%.2f | Z20=%.2f | 金额=%.0f'
-                    % (current_date, code, mode, ind['rsi2'], ind['zscore20'], buy_val)
-                )
+            cash_after = context.portfolio.available_cash
+            spent = cash_before - cash_after
+            pos = context.portfolio.positions.get(code, None)
+            if pos is not None and pos.total_amount > 0:
+                entry_price = float(current_data[code].last_price)
+                g.pos_meta[code] = {
+                    'hold_days': 1,
+                    'mode': mode,
+                    'entry_price': entry_price,
+                    'cost_value': spent if spent > 0 else pos.value,
+                    'trend_active': False,
+                }
+                if mode == 1:
+                    g.stats['mode1_entries'] += 1
+                else:
+                    g.stats['mode2_entries'] += 1
 
     # ------------------------------------------------------------------
-    # 第四步：闲置资金全部停泊在国债 ETF 中
+    # 第四步：闲置资金停泊（当前 SAFE_HAVEN_ETFS=[] 时跳过）
     # ------------------------------------------------------------------
     safe_code = select_safe_haven(current_date, current_data)
     if safe_code is not None:
-        # 若持有旧的回退国债且当前主停泊国债已可用，则切换
         for other_bond in SAFE_HAVEN_ETFS:
             if other_bond == safe_code:
                 continue
@@ -422,29 +520,25 @@ def trade_at_open(context):
 
 
 def on_strategy_end(context):
-    m1_wr = (
-        100.0 * g.stats['mode1_wins'] / g.stats['mode1_closed']
-        if g.stats['mode1_closed'] > 0
-        else 0.0
-    )
-    m2_wr = (
-        100.0 * g.stats['mode2_wins'] / g.stats['mode2_closed']
-        if g.stats['mode2_closed'] > 0
-        else 0.0
-    )
-    log.info(
-        '=== 策略交易统计 ===\n'
-        '模式一(顺势急跌)入场: %d 次 | 已平仓: %d 次 | 胜率: %.1f%%\n'
-        '模式二(熊市恐慌)入场: %d 次 | 已平仓: %d 次 | 胜率: %.1f%%\n'
-        '离场分布: MA5止盈 %d 次 | 8日时间止损 %d 次'
-        % (
-            g.stats['mode1_entries'],
-            g.stats['mode1_closed'],
-            m1_wr,
-            g.stats['mode2_entries'],
-            g.stats['mode2_closed'],
-            m2_wr,
-            g.stats['take_profit_exits'],
-            g.stats['time_stop_exits'],
+    m1_c = g.stats['mode1_closed']
+    m2_c = g.stats['mode2_closed']
+    m1_wr = 100.0 * g.stats['mode1_wins'] / m1_c if m1_c > 0 else 0.0
+    m2_wr = 100.0 * g.stats['mode2_wins'] / m2_c if m2_c > 0 else 0.0
+    m1_avg = 100.0 * g.stats['mode1_ret_sum'] / m1_c if m1_c > 0 else 0.0
+    m2_avg = 100.0 * g.stats['mode2_ret_sum'] / m2_c if m2_c > 0 else 0.0
+
+    lines = [
+        '=== 策略交易统计 (SLOTS=%d | M2_STAB=%s | M1_EXIT=%s) ===' % (MAX_SLOTS, MODE2_REQUIRE_STABILIZE, MODE1_EXIT_MODE),
+        '模式一(顺势急跌)入场: %d | 已平: %d(止盈%d/保本%d/时间止损%d) | 胜率: %.1f%% | 均收益: %.2f%% | 净盈亏: %.0f元'
+        % (g.stats['mode1_entries'], m1_c, g.stats['mode1_tp'], g.stats['mode1_be'], g.stats['mode1_ts'], m1_wr, m1_avg, g.stats['mode1_pnl']),
+        '模式二(熊市恐慌)入场: %d | 已平: %d(MA5止盈%d/时间止损%d) | 胜率: %.1f%% | 均收益: %.2f%% | 净盈亏: %.0f元'
+        % (g.stats['mode2_entries'], m2_c, g.stats['mode2_tp'], g.stats['mode2_ts'], m2_wr, m2_avg, g.stats['mode2_pnl']),
+        '--- 分ETF双模净盈亏(含滑点与佣金) ---',
+    ]
+    for c in OFFENSIVE_ETFS:
+        s = g.stats['per_etf'][c]
+        lines.append(
+            '%s | 模式一: %d笔(%d胜) %.0f元 | 模式二: %d笔(%d胜) %.0f元 | 合计: %.0f元'
+            % (c, s['m1_n'], s['m1_w'], s['m1_pnl'], s['m2_n'], s['m2_w'], s['m2_pnl'], s['m1_pnl'] + s['m2_pnl'])
         )
-    )
+    log.info('\n'.join(lines))

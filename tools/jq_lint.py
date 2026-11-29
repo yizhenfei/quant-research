@@ -100,6 +100,38 @@ def lint_file(path: Path):
             "Missing `set_option('avoid_future_data', True)` (recommended to prevent look-ahead bias)."
         )
 
+    # 8. The unlock table has no unlimit_date field.
+    nodes = list(ast.walk(tree))
+    if "STK_LIMITED_SHARES_UNLIMIT" in src:
+        for node in nodes:
+            if isinstance(node, ast.Attribute) and node.attr == "unlimit_date":
+                errors.append(f"L{node.lineno}: 聚宽解禁表字段应为 actual_unlimited_date。")
+
+    # 9. STAR Market stock orders need an explicit price protection style.
+    calls = {n.func.id if isinstance(n.func, ast.Name) else n.func.attr
+             for n in nodes if isinstance(n, ast.Call)
+             and isinstance(n.func, (ast.Name, ast.Attribute))}
+    stock = "get_index_stocks" in calls or any(
+        isinstance(n, ast.keyword) and n.arg == "type"
+        and isinstance(n.value, ast.Constant) and n.value.value == "stock" for n in nodes)
+    def star_prefix(test):
+        return (isinstance(test, ast.Call) and isinstance(test.func, ast.Attribute)
+                and test.func.attr == "startswith" and test.args
+                and any(isinstance(a, ast.Constant) and a.value == "688"
+                        for a in ast.walk(test.args[0])))
+
+    excludes_star = any(
+        (isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not) and star_prefix(n.operand))
+        or (isinstance(n, ast.If) and star_prefix(n.test)
+            and any(isinstance(stmt, (ast.Continue, ast.Return)) for stmt in n.body))
+        or (isinstance(n, ast.Compare) and isinstance(n.ops[0], ast.NotEq)
+            and isinstance(n.left, ast.Subscript) and isinstance(n.comparators[0], ast.Constant)
+            and n.comparators[0].value == "688")
+        for n in nodes)
+    if (stock and calls & {"order", "order_target", "order_target_value"}
+            and not calls & {"MarketOrderStyle", "LimitOrderStyle"} and not excludes_star):
+        warnings.append("2020 年后科创板市价单缺少保护限价会被拒单。")
+
     return errors, warnings
 
 

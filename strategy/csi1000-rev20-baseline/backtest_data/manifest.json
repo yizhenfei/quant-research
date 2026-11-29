@@ -1,0 +1,11 @@
+{
+  "strategy_name": "中证1000_20日反转五分组Baseline",
+  "editor_url": "https://www.joinquant.com/algorithm/index/edit?algorithmId=964634fac7a61e1fc1a2c538273c0ce5",
+  "runs": {
+    "G1": "6d14e28761c2745b641080079bb4e79f",
+    "G2": "46f88869f9064b7de6e4ce780dfadf27",
+    "G3": "3a01e88f6db885ae114e7fed6cbb21e7",
+    "G4": "b0856621e511f1740172db01fa0be831",
+    "G5": "833d6674f94060154b49bf0c2204c69f"
+  }
+}

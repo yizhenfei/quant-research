@@ -1,0 +1,132 @@
+{
+  "strategy": "申万行业内20日反转",
+  "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=97285da9b4d299f67ef7e4f24dd88906",
+  "configured_start_date": "2019-01-01",
+  "configured_end_date": "2026-11-27",
+  "first_trading_date": "2019-01-02",
+  "last_trading_date": "2026-11-27",
+  "initial_capital_cny": 1000000,
+  "frequency": "daily",
+  "benchmark": "中证800 (000906.XSHG)",
+  "metrics": {
+    "trading_days": 1917,
+    "benchmark_volatility": 0.19403500474621,
+    "algorithm_volatility": 0.18316818438762,
+    "treasury_return": 0.31627397260274,
+    "algorithm_return": -0.17433546842399,
+    "benchmark_return": 0.38839878247717,
+    "annual_algo_return": -0.024673136162625,
+    "annual_bm_return": 0.043723782668849,
+    "sharpe": -0.35308062029901,
+    "excess_return_sharpe": "-1.051",
+    "sortino": -0.48620600891305,
+    "information": -0.68096057003447,
+    "beta": 0.81158412266787,
+    "alpha": -0.067695299052929,
+    "excess_return": -0.40531168566508,
+    "avg_excess_return": "-0.03%",
+    "max_drawdown": 0.50216084498914,
+    "max_drawdown_period": [
+      "2019-04-04",
+      "2024-02-05"
+    ],
+    "excess_return_max_drawdown": "50.11%",
+    "excess_return_max_drawdown_period": [
+      "2019-03-07",
+      "2026-06-30"
+    ],
+    "max_leverage": 0,
+    "period_label": "2026-11",
+    "__version": 101,
+    "win_ratio": 0.48412599859266,
+    "profit_loss_ratio": 1.058433740765,
+    "win_count": 11696,
+    "lose_count": 12463,
+    "day_win_ratio": 0.47417840375587,
+    "avg_trade_return": 0.0047146778894001,
+    "avg_position_days": 59.733830845771,
+    "turnover_rate": 0.081379300627964,
+    "report_done_seconds": 784.20540308952,
+    "report_done_cpu_seconds": 763.14
+  },
+  "annual_returns_from_daily_series": [
+    {
+      "year": "2019",
+      "trading_days": 244,
+      "strategy_return": 0.16310000000000002,
+      "benchmark_return": 0.33709999999999996,
+      "through": "2019-12-31"
+    },
+    {
+      "year": "2020",
+      "trading_days": 243,
+      "strategy_return": 0.027168773106353683,
+      "benchmark_return": 0.2578715129758433,
+      "through": "2020-12-31"
+    },
+    {
+      "year": "2021",
+      "trading_days": 243,
+      "strategy_return": -0.014731731815518567,
+      "benchmark_return": -0.007550984006183481,
+      "through": "2021-12-31"
+    },
+    {
+      "year": "2022",
+      "trading_days": 242,
+      "strategy_return": -0.18978846317220288,
+      "benchmark_return": -0.21315600287562897,
+      "through": "2022-12-30"
+    },
+    {
+      "year": "2023",
+      "trading_days": 242,
+      "strategy_return": -0.08461780434098776,
+      "benchmark_return": -0.10377645804781488,
+      "through": "2023-12-29"
+    },
+    {
+      "year": "2024",
+      "trading_days": 242,
+      "strategy_return": 0.03253150057273757,
+      "benchmark_return": 0.1220796873672585,
+      "through": "2024-12-31"
+    },
+    {
+      "year": "2025",
+      "trading_days": 243,
+      "strategy_return": 0.12291990237408479,
+      "benchmark_return": 0.20881284070260442,
+      "through": "2025-12-31"
+    },
+    {
+      "year": "2026",
+      "trading_days": 218,
+      "strategy_return": -0.184252124086149,
+      "benchmark_return": -0.13040210447200296,
+      "through": "2026-11-27"
+    }
+  ],
+  "weekly_rebalances": {
+    "scheduled": 405,
+    "with_trades": 405,
+    "without_trades": [],
+    "signals_in_exported_logs": 405
+  },
+  "log_counts": {
+    "entries": 835,
+    "warnings": 430,
+    "errors": 0,
+    "exchange_limit_cancellations": 427,
+    "platform_delisting_settlements": 3
+  },
+  "transactions": {
+    "orders": 51511,
+    "orders_with_fills": 51084,
+    "reported_transaction_fees_cny": 425066.92,
+    "by_status": {
+      "全部成交": 51084,
+      "已撤单": 427
+    }
+  }
+}

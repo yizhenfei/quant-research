@@ -1,0 +1,16 @@
+import { CDP, attachToPage, listPageTargets } from './cdp.mjs';
+import fs from 'node:fs';
+const b = await CDP.attachBrowser();
+const pages = await listPageTargets(b);
+const target = pages.find(p => p.url.includes('joinquant.com'));
+console.log('using target', target.targetId, target.url);
+const p = await attachToPage(b, target.targetId);
+await p.send('Network.enable');
+const { cookies } = await p.send('Network.getAllCookies');
+const jq = cookies.filter(c => /joinquant\.com$/.test(c.domain.replace(/^\./,'')) || c.domain.includes('joinquant'));
+fs.mkdirSync('data/f2f1bf02', { recursive: true });
+fs.writeFileSync('/tmp/jq_cookies.json', JSON.stringify(jq, null, 2));
+console.log('total cookies', cookies.length, 'joinquant cookies', jq.length);
+console.log(jq.map(c => `${c.domain} ${c.name}=${'*'.repeat(Math.min(6,c.value.length))} httpOnly=${c.httpOnly} expires=${c.expires}`).join('\n'));
+await b.send('Target.detachFromTarget', { sessionId: p.sessionId }).catch(()=>{});
+b.close(); setTimeout(()=>process.exit(0), 200);

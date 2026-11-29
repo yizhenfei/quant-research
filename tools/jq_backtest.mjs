@@ -5,12 +5,12 @@
  * without Codex / MCP round-trip overhead.
  *
  * Usage:
- *   jq_backtest.mjs run --url <editorUrl> [--code <file>] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--capital N] [--no-wait] [--export <dir>] [--no-lint] [--timeout 300] [--json <out>]
+ *   jq_backtest.mjs run --url <editorUrl> [--code <file>] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--capital N] [--frequency day|minute] [--no-wait] [--export <dir>] [--no-lint] [--timeout 600] [--json <out>]
  *   jq_backtest.mjs sync --url <editorUrl> --code <file> [--start ...] [--end ...] [--capital ...] [--no-lint]
  *   jq_backtest.mjs create --name <strategyName> [--code <file>] [--no-lint]
  *   jq_backtest.mjs export --id <backtestId> --out <dir>
  *   jq_backtest.mjs sweep --url <editorUrl> --param <NAME> --values <v1,v2,...> [--code <file>] [--start ...] [--end ...] [--capital ...] [--no-wait] [--json <out>]
- *   jq_backtest.mjs metrics --ids <id1,id2,...> [--wait] [--timeout 300] [--json <out>]
+ *   jq_backtest.mjs metrics --ids <id1,id2,...> [--wait] [--timeout 600] [--json <out>]
  *   jq_backtest.mjs list [--strategies] [--limit 15]
  */
 import { createRequire } from 'module';
@@ -123,7 +123,15 @@ async function openEditor(page, editorUrl, mark) {
   mark('Editor loaded', `${page.url()}${dismissed ? ' (dismissed ' + dismissed + ')' : ''}`);
 }
 
-async function updateSettings(page, { start, end, capital }, mark) {
+async function updateSettings(page, { start, end, capital, frequency }, mark) {
+    if (frequency) {
+      if (!['day', 'minute'].includes(frequency)) throw new Error('Expected --frequency day or minute');
+      await page.locator('#frequency').evaluate((input, value) => {
+        input.value = value;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }, frequency);
+    }
+
   if (!start && !end && !capital) return;
   const res = await page.evaluate(({ start, end, capital }) => {
     const setVal = (el, val) => {
@@ -238,39 +246,57 @@ async function clickRunBacktest(context, page, mark) {
   }
 }
 
-async function readMetricsFromDetailPage(page, backtestId, { wait, timeoutSec }, mark) {
-  const detailUrl = `https://www.joinquant.com/algorithm/backtest/detail?backtestId=${backtestId}`;
-  if (!page.url().includes(backtestId)) {
-    await page.goto(detailUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await checkAuthOrCaptcha(page);
-  }
-  const deadline = Date.now() + (wait ? timeoutSec * 1000 : 12000);
-  let iter = 0;
-  while (Date.now() < deadline) {
-    await page.waitForTimeout(iter === 0 ? 1500 : 3000);
-    iter++;
-    const state = await page.evaluate((labels) => {
-      const txt = document.body?.innerText || '';
-      const isRunning = /正在运行|回测中|排队中/.test(txt);
-      const isFailed = /回测失败|运行出错|Traceback/.test(txt);
-      const progress = /(\d+(?:\.\d+)?)%/.exec(txt)?.[0] || null;
-      const vals = {};
-      for (const l of labels) {
-        const m = new RegExp(l + '[\\s\\n]+([+-]?[\\d.]+%?)').exec(txt);
-        if (m) vals[l] = m[1];
-      }
-      return { isRunning, isFailed, progress, vals };
-    }, METRIC_LABELS);
+const metricFields = [
+  ['策略收益', 'algorithm_return', 'totalReturn', true],
+  ['策略年化收益', 'annual_algo_return', 'annualizedReturn', true],
+  ['超额收益', 'excess_return', 'excessReturn', true],
+  ['基准收益', 'benchmark_return', 'benchmarkReturn', true],
+  ['阿尔法', 'alpha', 'alpha'], ['贝塔', 'beta', 'beta'], ['夏普比率', 'sharpe', 'sharpeRatio'],
+  ['最大回撤', 'max_drawdown', 'maxDrawdown', true], ['胜率', 'win_ratio', 'winRate', true],
+  ['盈亏比', 'profit_loss_ratio', 'profitLossRatio'],
+];
 
-    if ((!state.isRunning && state.vals['策略收益'] && state.vals['最大回撤']) || state.isFailed || !wait) {
-      mark(`Metrics ready (${backtestId.slice(0, 8)})`, state.isFailed ? 'FAILED' : `策略收益=${state.vals['策略收益'] || '--'} 最大回撤=${state.vals['最大回撤'] || '--'}`);
-      return { backtestId, url: detailUrl, status: state.isFailed ? 'failed' : (state.vals['策略收益'] ? 'done' : 'running'), metrics: state.vals };
-    }
-    if (iter % 4 === 1) {
-      mark(`Waiting (${backtestId.slice(0, 8)})`, `progress=${state.progress || '?'} running=${state.isRunning}`);
-    }
+function extractMetrics(data) {
+  const metrics = {};
+  for (const [label, key, alias, percent] of metricFields) {
+    const value = data[key] ?? data[alias];
+    if (!['number', 'string'].includes(typeof value)) continue;
+    const raw = String(value).trim();
+    const num = Number(raw.replace(/%$/, ''));
+    if (!raw || !Number.isFinite(num)) continue;
+    metrics[label] = percent ? (raw.endsWith('%') ? raw : (100 * num).toFixed(2) + '%') : num.toFixed(3);
   }
-  return { backtestId, url: detailUrl, status: 'timeout', metrics: {} };
+  return metrics;
+}
+
+async function readMetrics(backtestId, { wait, timeoutSec }, mark) {
+  const url = BASE_URL + '/algorithm/backtest/detail?backtestId=' + backtestId;
+  const cookies = loadCookieHeader();
+  const deadline = Date.now() + timeoutSec * 1000;
+  let metrics = {};
+  do {
+    try {
+      const [result, stats] = await Promise.all([
+        jqApiGet(cookies, backtestId, '/algorithm/backtest/result', { backtestId, offset: 0, userRecordOffset: 0 }),
+        jqApiGet(cookies, backtestId, '/algorithm/backtest/stats', { backtestId }),
+      ]);
+      const state = result?.data?.result || {};
+      metrics = extractMetrics({ ...state, ...stats?.data });
+      if (/^(failed|failure|error|cancelled|aborted|回测失败)$/i.test(String(state.status))) {
+        return { backtestId, url, status: 'failed', metrics };
+      }
+      if ((metrics['策略收益'] || metrics['策略年化收益']) && metrics['最大回撤']) {
+        mark('Metrics ready', backtestId);
+        return { backtestId, url, status: 'done', metrics };
+      }
+      if (!wait) return { backtestId, url, status: 'running', metrics };
+    } catch (err) {
+      if (!wait) throw err;
+      mark('Retrying metrics request', err.message);
+    }
+    await new Promise(resolve => setTimeout(resolve, 3000));
+  } while (Date.now() < deadline);
+  return { backtestId, url, status: 'timeout', metrics };
 }
 
 function formatMarkdownTable(rows, keyCol = 'Run') {
@@ -339,11 +365,20 @@ async function jqApiGet(cookieHeader, backtestId, apiPath, params = {}) {
     process.exit(2);
   }
   const text = await resp.text();
+  if (/CAPTCHA_REQUIRED|geetest_widget|滑动验证|人机验证/i.test(text) && !apiPath.endsWith('/log')) {
+    console.error('CAPTCHA_REQUIRED');
+    process.exit(3);
+  }
   if (/^\s*<!doctype|^\s*<html/i.test(text)) {
     console.error('LOGIN_REQUIRED: received HTML instead of JSON from ' + apiPath);
     process.exit(2);
   }
-  return JSON.parse(text);
+  const payload = JSON.parse(text);
+  if ([payload?.msg, payload?.message, payload?.code].includes('LOGIN_REQUIRED')) {
+    console.error('LOGIN_REQUIRED');
+    process.exit(2);
+  }
+  return payload;
 }
 
 function csvCell(v) {
@@ -632,13 +667,13 @@ async function cmdRun(opts) {
   try {
     const page = await context.newPage();
     await openEditor(page, editorUrl, mark);
-    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital }, mark);
+    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital, frequency: opts.frequency }, mark);
     if (code !== null) await setCodeAndSave(page, code, mark);
 
     const sub = await clickRunBacktest(context, page, mark);
     backtestId = sub.backtestId;
     const wait = !opts['no-wait'];
-    const timeoutSec = Number(opts.timeout || 300);
+    const timeoutSec = Number(opts.timeout || 600);
     result = {
       label: 'run',
       backtestId: sub.backtestId,
@@ -647,7 +682,7 @@ async function cmdRun(opts) {
       metrics: {},
     };
     if (wait) {
-      const m = await readMetricsFromDetailPage(sub.page, sub.backtestId, { wait: true, timeoutSec }, mark);
+      const m = await readMetrics(sub.backtestId, { wait: true, timeoutSec }, mark);
       result = { label: 'run', ...m };
     }
   } finally {
@@ -675,7 +710,7 @@ async function cmdSync(opts) {
   try {
     const page = await context.newPage();
     await openEditor(page, editorUrl, mark);
-    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital }, mark);
+    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital, frequency: opts.frequency }, mark);
     await setCodeAndSave(page, code, mark);
 
     // Reload and verify exact match
@@ -725,7 +760,7 @@ async function cmdCreate(opts) {
     await page.waitForTimeout(500);
     await page.evaluate((kind) => {
       const target = kind === 'futures' ? /期货/ : /股票|空白/;
-      const item = [...document.querySelectorAll('li, a, button, div')]
+      const item = [...document.querySelectorAll('a[href*="/algorithm/index/new?"]')]
         .find(e => e.offsetParent !== null && target.test(e.textContent.trim()) && e.textContent.trim().length <= 10);
       if (item) item.click();
     }, opts.type || 'stock');
@@ -741,21 +776,12 @@ async function cmdCreate(opts) {
     const algorithmId = m[1];
     mark('Created strategy', `algorithmId=${algorithmId}`);
 
-    // Rename strategy title input
-    const renamed = await editorPage.evaluate((name) => {
-      const inp = [...document.querySelectorAll('input')].find(
-        i => i.offsetParent !== null && (i.className.includes('name') || i.id.includes('name') || /策略/.test(i.value))
-      );
-      if (!inp) return false;
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-      setter.call(inp, name);
-      inp.dispatchEvent(new Event('input', { bubbles: true }));
-      inp.dispatchEvent(new Event('change', { bubbles: true }));
-      inp.dispatchEvent(new Event('blur', { bubbles: true }));
-      return true;
-    }, opts.name);
-    await editorPage.waitForTimeout(400);
-    mark('Renamed strategy', renamed ? opts.name : 'title input not found (kept default)');
+    await editorPage.locator('.algo-title').click();
+    await editorPage.locator('#title-box').fill(opts.name);
+    await editorPage.locator('#title-box').press('Tab');
+    await editorPage.waitForFunction(name => document.querySelector('.algo-title')?.textContent.trim() === name, opts.name);
+    const renamed = true;
+    mark('Renamed strategy', opts.name);
 
     if (code !== null) {
       await setCodeAndSave(editorPage, code, mark);
@@ -797,7 +823,7 @@ async function cmdSweep(opts) {
   try {
     const page = await context.newPage();
     await openEditor(page, editorUrl, mark);
-    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital }, mark);
+    await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital, frequency: opts.frequency }, mark);
 
     const originalCode = await page.evaluate(() => window.ace.edit(document.querySelector('.ace_editor')).getValue());
     const baseCode = opts.code ? fs.readFileSync(opts.code, 'utf8') : originalCode;
@@ -809,7 +835,7 @@ async function cmdSweep(opts) {
       for (let attempt = 1; attempt <= 5; attempt++) {
         if (!page.url().includes('/algorithm/index/edit')) {
           await openEditor(page, editorUrl, mark);
-          await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital }, mark);
+          await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital, frequency: opts.frequency }, mark);
         }
         await setCodeAndSave(page, modCode, mark);
         try {
@@ -844,12 +870,9 @@ async function cmdSweep(opts) {
     const wait = !opts['no-wait'];
     const timeoutSec = Number(opts.timeout || 600);
     if (wait) {
-      const detailPage = await context.newPage();
-      for (const r of runs) {
-        const m = await readMetricsFromDetailPage(detailPage, r.backtestId, { wait: true, timeoutSec }, mark);
-        r.status = m.status;
-        r.metrics = m.metrics;
-      }
+      await Promise.all(runs.map(async r => {
+        Object.assign(r, await readMetrics(r.backtestId, { wait: true, timeoutSec }, mark));
+      }));
     }
 
     const totalSec = mark('Total wall-clock time');
@@ -865,21 +888,13 @@ async function cmdMetrics(opts) {
   const mark = makeTimer();
   if (!opts.ids) throw new Error('metrics requires --ids <id1,id2,...>');
   const ids = String(opts.ids).split(',').map(s => s.trim()).filter(Boolean);
-  const { browser, context } = await launchSession();
-  mark('Launched headless Chrome');
-  try {
-    const page = await context.newPage();
-    const rows = [];
-    for (const id of ids) {
-      const m = await readMetricsFromDetailPage(page, id, { wait: !!opts.wait, timeoutSec: Number(opts.timeout || 300) }, mark);
-      rows.push({ label: id.slice(0, 8), ...m });
-    }
-    const totalSec = mark('Total wall-clock time');
-    if (opts.json) fs.writeFileSync(opts.json, JSON.stringify({ totalSec, rows }, null, 2));
-    console.log(formatMarkdownTable(rows, 'ID'));
-  } finally {
-    await browser.close();
-  }
+  const rows = await Promise.all(ids.map(async id => ({
+    label: id.slice(0, 8),
+    ...await readMetrics(id, { wait: !!opts.wait, timeoutSec: Number(opts.timeout || 600) }, mark),
+  })));
+  const totalSec = mark('Total wall-clock time');
+  if (opts.json) fs.writeFileSync(opts.json, JSON.stringify({ totalSec, rows }, null, 2));
+  console.log(formatMarkdownTable(rows, 'ID'));
 }
 
 async function cmdList(opts) {
