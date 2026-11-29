@@ -416,3 +416,4 @@
 | v5 2x ETF+国债期货 *(对照)* | `35/35/15/15` | +97.21% | +10.68% | **6.88%** | **-7.51%** | 1.26 | 0.970 | [7a52402a](https://www.joinquant.com/algorithm/backtest/detail?backtestId=7a52402aec6c67aedc9ecc7185dab37a) / `backtest_data_v5_futures_2x_rb35/` |
 
 - **研究结论与选型决策**：`35/35/15/15` 降低了通胀实物预算，在 2015 深度通缩年表现更稳（13 年全部正收益）且波动率与回撤略低；但在 2020–2026 周期内无论纯 ETF 还是 2x 国债期货版，**`25/25/25/25`** 在收益、夏普、卡玛比率上均占优，因此正式策略代码（`all_weather_jq.py`、`all_weather_v5_futures_jq.py`、`all_weather_v6_100m_futures_jq.py`）均保持采用 **`25/25/25/25`**，将 `35/35/15/15` 作为敏感性研究结果归档保留。
+- **多策略组合默认基准约定**：后续凡将全天候策略与其他策略进行组合或叠加时，**默认统一采用 v5 版本（[all_weather_v5_futures_jq.py](./all_weather_v5_futures_jq.py)）——即股票、黄金、大宗商品等其他资产均使用场内 ETF，仅国债部分使用中金所国债期货（`T` / `TL`）**，以兼顾实盘可落地性与释放空闲资金叠加 Alpha 策略的需求。
