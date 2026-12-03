@@ -11,6 +11,8 @@ Exit codes:
     1: One or more ERRORs (or WARNs under --strict)
 """
 import ast
+import io
+import tokenize
 import re
 import sys
 from pathlib import Path
@@ -131,6 +133,30 @@ def lint_file(path: Path):
     if (stock and calls & {"order", "order_target", "order_target_value"}
             and not calls & {"MarketOrderStyle", "LimitOrderStyle"} and not excludes_star):
         warnings.append("2020 年后科创板市价单缺少保护限价会被拒单。")
+
+    # 10. JoinQuant spells the forecast table FORCAST.
+    allow_intraday = False
+    for token in tokenize.generate_tokens(io.StringIO(src).readline):
+        if token.type in {tokenize.NAME, tokenize.STRING} and re.search(r"\bSTK_FIN_FORECAST\b", token.string):
+            errors.append(f"L{token.start[0]}: 聚宽表名为 finance.STK_FIN_FORCAST。")
+        if token.type == tokenize.COMMENT and token.string.strip() == "# jq_lint: allow-intraday":
+            allow_intraday = True
+
+    # 11. A concrete intraday hook requires minute-frequency simulation.
+    if not allow_intraday:
+        for call in nodes:
+            if not isinstance(call, ast.Call) or getattr(call.func, "id", getattr(call.func, "attr", "")) != "run_daily":
+                continue
+            time = next((kw.value for kw in call.keywords if kw.arg == "time"),
+                        call.args[1] if len(call.args) > 1 else None)
+            if not isinstance(time, ast.Constant) or not isinstance(time.value, str):
+                continue
+            if not re.fullmatch(r"\d{1,2}:[0-5]\d", time.value):
+                continue
+            clock = time.value.zfill(5)
+            if "09:30" < clock <= "11:30" or "13:00" <= clock < "15:00":
+                warnings.append(f"L{call.lineno}: {time.value} 盘中钩子需要分钟频回测，算力/积分约为日频的 15 倍；"
+                                "日频下聚宽可能改到 09:30 或告警。")
 
     return errors, warnings
 

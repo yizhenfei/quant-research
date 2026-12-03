@@ -5,11 +5,11 @@
  * without Codex / MCP round-trip overhead.
  *
  * Usage:
- *   jq_backtest.mjs run --url <editorUrl> [--code <file>] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--capital N] [--frequency day|minute] [--no-wait] [--export <dir>] [--no-lint] [--timeout 600] [--json <out>]
- *   jq_backtest.mjs sync --url <editorUrl> --code <file> [--start ...] [--end ...] [--capital ...] [--no-lint]
+ *   jq_backtest.mjs run --url <editorUrl> [--code <file>] [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--capital N] [--frequency day|minute] [--no-points] [--no-wait] [--export <dir>] [--no-lint] [--timeout 600] [--json <out>]
+ *   jq_backtest.mjs sync --url <editorUrl> --code <file> [--start ...] [--end ...] [--capital ...] [--frequency day|minute] [--no-lint]
  *   jq_backtest.mjs create --name <strategyName> [--code <file>] [--no-lint]
  *   jq_backtest.mjs export --id <backtestId> --out <dir>
- *   jq_backtest.mjs sweep --url <editorUrl> --param <NAME> --values <v1,v2,...> [--code <file>] [--start ...] [--end ...] [--capital ...] [--no-wait] [--json <out>]
+ *   jq_backtest.mjs sweep --url <editorUrl> --param <NAME> --values <v1,v2,...> [--code <file>] [--start ...] [--end ...] [--capital ...] [--frequency day|minute] [--no-points] [--no-wait] [--json <out>]
  *   jq_backtest.mjs metrics --ids <id1,id2,...> [--wait] [--timeout 600] [--json <out>]
  *   jq_backtest.mjs list [--strategies] [--limit 15]
  */
@@ -106,10 +106,15 @@ async function checkAuthOrCaptcha(page) {
 
 async function dismissModals(page) {
   return page.evaluate(() => {
-    const btns = [...document.querySelectorAll('button')];
-    const ok = btns.find(b => b.offsetParent !== null && (b.textContent.trim() === '不再提示' || b.textContent.trim() === '确定'));
-    if (ok) { ok.click(); return ok.textContent.trim(); }
-    return null;
+    for (const dialog of document.querySelectorAll('.bootstrap-dialog')) {
+      if (dialog.innerText.includes('为了合理优化资源')) {
+        [...dialog.querySelectorAll('button')].find(btn => btn.textContent.trim() === '确定')?.click();
+      }
+    }
+    for (const tip of document.querySelectorAll('.pythonTipDialog')) {
+      tip.querySelector('.close')?.click();
+      tip.style.display = 'none';
+    }
   });
 }
 
@@ -117,9 +122,8 @@ async function openEditor(page, editorUrl, mark) {
   await page.goto(editorUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await checkAuthOrCaptcha(page);
   await page.waitForFunction(() => !!(document.querySelector('.ace_editor') && window.ace), { timeout: 20000 });
-  const dismissed = await dismissModals(page);
-  if (dismissed) await page.waitForTimeout(250);
-  mark('Editor loaded', `${page.url()}${dismissed ? ' (dismissed ' + dismissed + ')' : ''}`);
+  await dismissModals(page);
+  mark('Editor loaded', page.url());
 }
 
 async function updateSettings(page, { start, end, capital, frequency }, mark) {
@@ -185,7 +189,7 @@ async function setCodeAndSave(page, code, mark) {
   mark('Injected code & saved', `${info.oldLen} -> ${info.newLen} chars`);
 }
 
-async function clickRunBacktest(context, page, mark) {
+async function submitRunBacktest(context, page, mark, noPoints) {
   let resolveBid;
   const bidPromise = new Promise(r => { resolveBid = r; });
 
@@ -218,6 +222,12 @@ async function clickRunBacktest(context, page, mark) {
   context.on('page', onNewPage);
 
   try {
+    if (noPoints) {
+      await page.evaluate(() => {
+        localStorage.removeItem('backtestBuckleIntegral');
+        document.querySelectorAll('input[name=useCredit]').forEach(el => el.remove());
+      });
+    }
     const runBtn = page.getByText('运行回测', { exact: true }).first();
     if (await runBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
       await runBtn.click();
@@ -232,10 +242,51 @@ async function clickRunBacktest(context, page, mark) {
       if (!ok) throw new Error('Could not find "运行回测" button');
     }
 
-    const result = await Promise.race([
-      bidPromise,
-      new Promise((_, rej) => setTimeout(() => rej(new Error('TIMEOUT_WAITING_BACKTEST_ID')), 20000)),
-    ]);
+    let active = true;
+    const inspectPointsDialog = block => {
+      for (const box of document.querySelectorAll('.deduct-credit-modal,.modal,[role=dialog]')) {
+        if (!box.getClientRects().length || !/免费回测时[长间]不足|消耗.{0,8}积分|是否继续运行/.test(box.innerText)) continue;
+        if (block) return 'blocked';
+        const buttons = [...box.querySelectorAll('button,a,[role=button],input[type=button]')];
+        const label = btn => (btn.value || btn.textContent).trim();
+        const confirm = buttons.find(btn => label(btn) === '继续运行') ||
+          buttons.find(btn => /^(确定|确认|继续|确认运行)$/.test(label(btn))) ||
+          buttons.find(btn => btn.matches('.btn-primary') && !/充值|延长|购买|会员|取消/.test(label(btn)));
+        if (!confirm) continue;
+        const checkbox = box.querySelector('input[type=checkbox]');
+        if (box.innerText.includes('今日不再提示')) {
+          if (checkbox && !checkbox.checked) checkbox.click();
+          else if (!checkbox) {
+            const toggle = buttons.find(btn => label(btn) === '今日不再提示');
+            if (toggle && !toggle.querySelector('.icon-check')) toggle.click();
+          }
+        }
+        confirm.click();
+        return 'confirmed';
+      }
+    };
+    const modal = (async () => {
+      while (active) {
+        const state = await page.evaluate(inspectPointsDialog, Boolean(noPoints)).catch(() => null);
+        if (state === 'blocked') {
+          throw new Error('POINTS_REQUIRED');
+        }
+        if (state === 'confirmed') {
+          console.error('[INFO] Confirmed JoinQuant points usage modal');
+          break;
+        }
+        await new Promise(resolve => setTimeout(resolve, 75));
+      }
+      return bidPromise;
+    })();
+    let timer;
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('TIMEOUT_WAITING_BACKTEST_ID')), 20000);
+    });
+    const result = await Promise.race([bidPromise, modal, timeout]).finally(() => {
+      active = false;
+      clearTimeout(timer);
+    });
     mark('Submitted "运行回测"', `backtestId=${result.backtestId} via ${result.source}`);
     return result;
   } finally {
@@ -412,7 +463,7 @@ async function exportBacktestData(backtestId, outDir, mark) {
     jqApiGet(cookieHeader, backtestId, '/algorithm/backtest/stats', { backtestId }),
     jqApiGet(cookieHeader, backtestId, '/algorithm/backtest/runTimeInfo', { backtestId, ajax: '1' }),
     jqApiGet(cookieHeader, backtestId, '/algorithm/backtest/risk', { backtestId }).catch(() => ({})),
-    jqApiGet(cookieHeader, backtestId, '/algorithm/backtest/error', { backtestId }).catch(() => ({})),
+    jqApiGet(cookieHeader, backtestId, '/algorithm/backtest/error', { backtestId }),
   ]);
   const rt = rtRes?.data || {};
   const stats = statsRes?.data || {};
@@ -677,7 +728,7 @@ async function cmdRun(opts) {
     await updateSettings(page, { start: opts.start, end: opts.end, capital: opts.capital, frequency: opts.frequency }, mark);
     if (code !== null) await setCodeAndSave(page, code, mark);
 
-    const sub = await clickRunBacktest(context, page, mark);
+    const sub = await submitRunBacktest(context, page, mark, opts['no-points']);
     backtestId = sub.backtestId;
     const wait = !opts['no-wait'];
     const timeoutSec = Number(opts.timeout || 600);
@@ -846,9 +897,10 @@ async function cmdSweep(opts) {
         }
         await setCodeAndSave(page, modCode, mark);
         try {
-          submitted = await clickRunBacktest(context, page, mark);
+          submitted = await submitRunBacktest(context, page, mark, opts['no-points']);
           break;
         } catch (err) {
+          if (err.message === 'POINTS_REQUIRED') throw err;
           const toast = await page.evaluate(() => document.body?.innerText?.slice(0, 400) || '');
           if (/并发|同时运行|上限|排队/.test(toast)) {
             mark(`Concurrent limit hit for ${opts.param}=${val} (attempt ${attempt}), waiting 20s`);
@@ -931,14 +983,20 @@ async function cmdList(opts) {
 }
 
 const { cmd, opts } = parseArgs(process.argv.slice(2));
-if (cmd === 'run') await cmdRun(opts);
-else if (cmd === 'sync') await cmdSync(opts);
-else if (cmd === 'create') await cmdCreate(opts);
-else if (cmd === 'export') await cmdExport(opts);
-else if (cmd === 'sweep') await cmdSweep(opts);
-else if (cmd === 'metrics') await cmdMetrics(opts);
-else if (cmd === 'list') await cmdList(opts);
-else {
-  console.error('Usage: jq_backtest.mjs <run|sync|create|export|sweep|metrics|list> [options]');
-  process.exit(1);
+try {
+  if (cmd === 'run') await cmdRun(opts);
+  else if (cmd === 'sync') await cmdSync(opts);
+  else if (cmd === 'create') await cmdCreate(opts);
+  else if (cmd === 'export') await cmdExport(opts);
+  else if (cmd === 'sweep') await cmdSweep(opts);
+  else if (cmd === 'metrics') await cmdMetrics(opts);
+  else if (cmd === 'list') await cmdList(opts);
+  else {
+    console.error('Usage: jq_backtest.mjs <run|sync|create|export|sweep|metrics|list> [options]');
+    process.exit(1);
+  }
+} catch (err) {
+  if (err.message !== 'POINTS_REQUIRED') throw err;
+  console.error('POINTS_REQUIRED');
+  process.exitCode = 4;
 }

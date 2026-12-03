@@ -1,0 +1,57 @@
+{
+  "strategy": "",
+  "backtest_id": "f44a8e875a8a4f7a92972420640efcbb",
+  "source_url": "https://www.joinquant.com/algorithm/backtest/detail?backtestId=f44a8e875a8a4f7a92972420640efcbb",
+  "configured_start_date": "2013-01-01 00:00:00",
+  "configured_end_date": "2026-11-27 23:59:59",
+  "first_trading_date": "2013-01-04",
+  "last_trading_date": "2026-11-27",
+  "initial_capital_cny": null,
+  "log_audit": {
+    "total_lines": 110,
+    "error_count": 0,
+    "warn_count": 0
+  },
+  "metrics": {
+    "trading_days": 3375,
+    "benchmark_volatility": 0.21278693123481,
+    "algorithm_volatility": 0.11742713807325,
+    "treasury_return": 0.55616438356164,
+    "algorithm_return": 1.3468665238,
+    "benchmark_return": 0.61044174478288,
+    "annual_algo_return": 0.065230479543307,
+    "annual_bm_return": 0.035927258102586,
+    "sharpe": 0.2148607209312,
+    "excess_return_sharpe": "-0.056",
+    "sortino": 0.30380306434119,
+    "information": 0.14069801069471,
+    "beta": 0.1732716017791,
+    "alpha": 0.025936170055505,
+    "excess_return": 0.45728122821132,
+    "avg_excess_return": "0.02%",
+    "max_drawdown": 0.18854947321247,
+    "max_drawdown_period": [
+      "2015-06-03",
+      "2019-08-07"
+    ],
+    "excess_return_max_drawdown": "47.99%",
+    "excess_return_max_drawdown_period": [
+      "2014-02-24",
+      "2015-04-17"
+    ],
+    "max_leverage": 0,
+    "period_label": "2026-11",
+    "__version": 101,
+    "win_ratio": 0.33333333333333,
+    "profit_loss_ratio": 3.5931853076538,
+    "win_count": 8,
+    "lose_count": 16,
+    "day_win_ratio": 0.50192592592593,
+    "avg_trade_return": 0.043651525548707,
+    "avg_position_days": 892,
+    "turnover_rate": 0.0043072223087569,
+    "report_done_seconds": 10.46635723114,
+    "report_done_cpu_seconds": 7.41
+  },
+  "monthly_risk": {}
+}

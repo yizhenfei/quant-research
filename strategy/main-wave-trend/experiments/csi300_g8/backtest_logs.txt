@@ -1,0 +1,1001 @@
+=== 日志输出 ===
+2013-01-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-01-04 09:30:00 - INFO  - order StockOrder(entrust_id=1795934581 security=510300.XSHG mode=OrderAmount: _amount=188400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-04 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.555, amount:188400, commission: 96.27240000000002
+2013-01-04 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934581 security=510300.XSHG mode=OrderAmount: _amount=188400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-04 09:30:00 cancel_time=None finish_time=2013-01-04 09:30:00 comment= error=)
+2013-01-21 09:30:00 - INFO  - order StockOrder(entrust_id=1795934582 security=510300.XSHG mode=OrderAmount: _amount=161800 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-21 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.601, amount:161800, commission: 84.16836
+2013-01-21 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934582 security=510300.XSHG mode=OrderAmount: _amount=161800 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-21 09:30:00 cancel_time=None finish_time=2013-01-21 09:30:00 comment= error=)
+2013-01-28 09:30:00 - INFO  - order StockOrder(entrust_id=1795934583 security=510300.XSHG mode=OrderAmount: _amount=-350200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-01-28 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.582, amount:350200, commission: 180.84328
+2013-01-28 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934583 security=510300.XSHG mode=OrderAmount: _amount=-350200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-01-28 09:30:00 cancel_time=None finish_time=2013-01-28 09:30:00 comment= error=)
+2013-01-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-01-28 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2013-01-04|exit_dt=2013-01-28|bars=16|stage=2|ret_pct=0.18|reason=BREAKEVEN_LOCK|net_ret_pct=0.1829947693|pnl_cny=1651.31596000|buy_cost=902384.24076000|sell_net=904035.55672000|adj_fill_ret_pct=0.22307598
+2013-01-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-01-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-01-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-01-31 09:30:00 - INFO  - order StockOrder(entrust_id=1795934584 security=510300.XSHG mode=OrderAmount: _amount=170200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-31 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.693, amount:170200, commission: 91.66972000000001
+2013-01-31 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934584 security=510300.XSHG mode=OrderAmount: _amount=170200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-01-31 09:30:00 cancel_time=None finish_time=2013-01-31 09:30:00 comment= error=)
+2013-02-04 09:30:00 - INFO  - order StockOrder(entrust_id=1795934585 security=510300.XSHG mode=OrderAmount: _amount=175600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-02-04 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.749, amount:175600, commission: 96.54488
+2013-02-04 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934585 security=510300.XSHG mode=OrderAmount: _amount=175600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-02-04 09:30:00 cancel_time=None finish_time=2013-02-04 09:30:00 comment= error=)
+2013-02-22 09:30:00 - INFO  - order StockOrder(entrust_id=1795934586 security=510300.XSHG mode=OrderAmount: _amount=-345800 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-02-22 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.602, amount:345800, commission: 179.95432
+2013-02-22 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934586 security=510300.XSHG mode=OrderAmount: _amount=-345800 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-02-22 09:30:00 cancel_time=None finish_time=2013-02-22 09:30:00 comment= error=)
+2013-02-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-02-22 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2013-01-31|exit_dt=2013-02-22|bars=11|stage=2|ret_pct=-4.43|reason=HARD_STOP_2N|net_ret_pct=-4.4269930890|pnl_cny=-41669.56892000|buy_cost=941261.21460000|sell_net=899591.64568000|adj_fill_ret_pct=-4.38875624
+2013-02-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-02-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-02-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-02-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-03-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-04-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-05-20 09:30:00 - INFO  - order StockOrder(entrust_id=1795934587 security=510300.XSHG mode=OrderAmount: _amount=159100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-05-20 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.607, amount:159100, commission: 82.95474
+2013-05-20 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934587 security=510300.XSHG mode=OrderAmount: _amount=159100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-05-20 09:30:00 cancel_time=None finish_time=2013-05-20 09:30:00 comment= error=)
+2013-05-29 09:30:00 - INFO  - order StockOrder(entrust_id=1795934588 security=510300.XSHG mode=OrderAmount: _amount=203100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-05-29 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.658, amount:203100, commission: 107.96795999999999
+2013-05-29 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934588 security=510300.XSHG mode=OrderAmount: _amount=203100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-05-29 09:30:00 cancel_time=None finish_time=2013-05-29 09:30:00 comment= error=)
+2013-06-07 09:30:00 - INFO  - order StockOrder(entrust_id=1795934589 security=510300.XSHG mode=OrderAmount: _amount=-362200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-06-07 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.54, amount:362200, commission: 183.9976
+2013-06-07 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934589 security=510300.XSHG mode=OrderAmount: _amount=-362200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-06-07 09:30:00 cancel_time=None finish_time=2013-06-07 09:30:00 comment= error=)
+2013-06-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-07 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2013-05-20|exit_dt=2013-06-07|bars=14|stage=2|ret_pct=-3.67|reason=HARD_STOP_2N|net_ret_pct=-3.6657161894|pnl_cny=-35000.42030000|buy_cost=954804.42270000|sell_net=919804.00240000|adj_fill_ret_pct=-3.62717477
+2013-06-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-06-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-07-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-08-13 09:30:00 - INFO  - order StockOrder(entrust_id=1795934590 security=510300.XSHG mode=OrderAmount: _amount=138400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-08-13 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.407, amount:138400, commission: 66.62576
+2013-08-13 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934590 security=510300.XSHG mode=OrderAmount: _amount=138400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-08-13 09:30:00 cancel_time=None finish_time=2013-08-13 09:30:00 comment= error=)
+2013-09-10 09:30:00 - INFO  - order StockOrder(entrust_id=1795934591 security=510300.XSHG mode=OrderAmount: _amount=196500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-09-10 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.498, amount:196500, commission: 98.17140000000002
+2013-09-10 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934591 security=510300.XSHG mode=OrderAmount: _amount=196500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-09-10 09:30:00 cancel_time=None finish_time=2013-09-10 09:30:00 comment= error=)
+2013-09-18 09:30:00 - INFO  - order StockOrder(entrust_id=1795934592 security=510300.XSHG mode=OrderAmount: _amount=-334900 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-09-18 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.483, amount:334900, commission: 166.31134000000003
+2013-09-18 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934592 security=510300.XSHG mode=OrderAmount: _amount=-334900 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-09-18 09:30:00 cancel_time=None finish_time=2013-09-18 09:30:00 comment= error=)
+2013-09-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-18 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2013-08-13|exit_dt=2013-09-18|bars=26|stage=2|ret_pct=0.88|reason=CHANDELIER_CLIMAX|net_ret_pct=0.8784549238|pnl_cny=7239.79150000|buy_cost=824150.59716000|sell_net=831390.38866000|adj_fill_ret_pct=0.91881438
+2013-09-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-09-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-10-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-11-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-05 09:30:00 - INFO  - order StockOrder(entrust_id=1795934593 security=510300.XSHG mode=OrderAmount: _amount=183600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-12-05 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.526, amount:183600, commission: 92.75472
+2013-12-05 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934593 security=510300.XSHG mode=OrderAmount: _amount=183600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2013-12-05 09:30:00 cancel_time=None finish_time=2013-12-05 09:30:00 comment= error=)
+2013-12-17 09:30:00 - INFO  - order StockOrder(entrust_id=1795934594 security=510300.XSHG mode=OrderAmount: _amount=-183600 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-12-17 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.419, amount:183600, commission: 88.82568
+2013-12-17 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934594 security=510300.XSHG mode=OrderAmount: _amount=-183600 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2013-12-17 09:30:00 cancel_time=None finish_time=2013-12-17 09:30:00 comment= error=)
+2013-12-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-17 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2013-12-05|exit_dt=2013-12-17|bars=8|stage=1|ret_pct=-4.27|reason=HARD_STOP_2N|net_ret_pct=-4.2742441219|pnl_cny=-19826.78040000|buy_cost=463866.35472000|sell_net=444039.57432000|adj_fill_ret_pct=-4.23594616
+2013-12-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2013-12-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-01-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-02-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-03-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-09 09:30:00 - INFO  - order StockOrder(entrust_id=1795934595 security=510300.XSHG mode=OrderAmount: _amount=198000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-04-09 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.238, amount:198000, commission: 88.62480000000001
+2014-04-09 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934595 security=510300.XSHG mode=OrderAmount: _amount=198000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-04-09 09:30:00 cancel_time=None finish_time=2014-04-09 09:30:00 comment= error=)
+2014-04-22 09:30:00 - INFO  - order StockOrder(entrust_id=1795934596 security=510300.XSHG mode=OrderAmount: _amount=-198000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-04-22 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.174, amount:198000, commission: 86.0904
+2014-04-22 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934596 security=510300.XSHG mode=OrderAmount: _amount=-198000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-04-22 09:30:00 cancel_time=None finish_time=2014-04-22 09:30:00 comment= error=)
+2014-04-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-22 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2014-04-09|exit_dt=2014-04-22|bars=9|stage=1|ret_pct=-2.90|reason=TREND_FAIL_MA60|net_ret_pct=-2.8985445091|pnl_cny=-12846.71520000|buy_cost=443212.62480000|sell_net=430365.90960000|adj_fill_ret_pct=-2.85969616
+2014-04-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-04-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-05-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-17 09:30:00 - INFO  - order StockOrder(entrust_id=1795934597 security=510300.XSHG mode=OrderAmount: _amount=204400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-06-17 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.19, amount:204400, commission: 89.52720000000001
+2014-06-17 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934597 security=510300.XSHG mode=OrderAmount: _amount=204400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-06-17 09:30:00 cancel_time=None finish_time=2014-06-17 09:30:00 comment= error=)
+2014-06-20 09:30:00 - INFO  - order StockOrder(entrust_id=1795934598 security=510300.XSHG mode=OrderAmount: _amount=-204400 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-06-20 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.135, amount:204400, commission: 87.27879999999999
+2014-06-20 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934598 security=510300.XSHG mode=OrderAmount: _amount=-204400 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-06-20 09:30:00 cancel_time=None finish_time=2014-06-20 09:30:00 comment= error=)
+2014-06-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-20 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2014-06-17|exit_dt=2014-06-20|bars=3|stage=1|ret_pct=-2.55|reason=HARD_STOP_2N|net_ret_pct=-2.5504031614|pnl_cny=-11418.80600000|buy_cost=447725.52720000|sell_net=436306.72120000|adj_fill_ret_pct=-2.51141553
+2014-06-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-06-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-07-23 09:30:00 - INFO  - order StockOrder(entrust_id=1795934599 security=510300.XSHG mode=OrderAmount: _amount=198200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-07-23 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.23, amount:198200, commission: 88.3972
+2014-07-23 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934599 security=510300.XSHG mode=OrderAmount: _amount=198200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-07-23 09:30:00 cancel_time=None finish_time=2014-07-23 09:30:00 comment= error=)
+2014-07-25 09:30:00 - INFO  - order StockOrder(entrust_id=1795934600 security=510300.XSHG mode=OrderAmount: _amount=193000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-07-25 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 2.286, amount:193000, commission: 88.23960000000001
+2014-07-25 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934600 security=510300.XSHG mode=OrderAmount: _amount=193000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2014-07-25 09:30:00 cancel_time=None finish_time=2014-07-25 09:30:00 comment= error=)
+2014-12-10 09:30:00 - INFO  - order StockOrder(entrust_id=1795934601 security=510300.XSHG mode=OrderAmount: _amount=-391200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-12-10 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.194, amount:391200, commission: 249.89856000000003
+2014-12-10 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934601 security=510300.XSHG mode=OrderAmount: _amount=-391200 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2014-12-10 09:30:00 cancel_time=None finish_time=2014-12-10 09:30:00 comment= error=)
+2014-12-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-10 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2014-07-23|exit_dt=2014-12-10|bars=94|stage=2|ret_pct=41.42|reason=CHANDELIER_CLIMAX|net_ret_pct=41.4193534778|pnl_cny=365882.26464000|buy_cost=883360.63680000|sell_net=1249242.90144000|adj_fill_ret_pct=41.47593254
+2014-12-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2014-12-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-06 09:30:00 - INFO  - order StockOrder(entrust_id=1795934602 security=510300.XSHG mode=OrderAmount: _amount=71100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-01-06 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.667, amount:71100, commission: 52.14474
+2015-01-06 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934602 security=510300.XSHG mode=OrderAmount: _amount=71100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-01-06 09:30:00 cancel_time=None finish_time=2015-01-06 09:30:00 comment= error=)
+2015-01-20 08:00:00 - INFO  - Security(code=510300.XSHG) 在 2015-01-20 发生了分红：每股税前分红 0.035, 税后分红 0.035, 每股变成 1 股。
+2015-01-20 08:00:00 - INFO  - 分红前，price=3.261, avg_cost=3.6670000000000003, acc_avg_cost=3.6670000000000003, amount=71100
+2015-01-20 08:00:00 - INFO  - 分红后，price=3.226, avg_cost=3.632, acc_avg_cost=3.632, amount=71100
+2015-01-20 09:30:00 - INFO  - order StockOrder(entrust_id=1795934603 security=510300.XSHG mode=OrderAmount: _amount=-71100 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-01-20 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.308, amount:71100, commission: 47.03976
+2015-01-20 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934603 security=510300.XSHG mode=OrderAmount: _amount=-71100 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-01-20 09:30:00 cancel_time=None finish_time=2015-01-20 09:30:00 comment= error=)
+2015-01-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-20 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2015-01-06|exit_dt=2015-01-20|bars=10|stage=1|ret_pct=-9.83|reason=HARD_STOP_2N|net_ret_pct=-9.8260958662|pnl_cny=-25624.08450000|buy_cost=260775.84474000|sell_net=235151.76024000|adj_fill_ret_pct=-8.81975178
+2015-01-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-01-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-02-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-03-18 09:30:00 - INFO  - order StockOrder(entrust_id=1795934604 security=510300.XSHG mode=OrderAmount: _amount=146100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-03-18 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.744, amount:146100, commission: 109.39968
+2015-03-18 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934604 security=510300.XSHG mode=OrderAmount: _amount=146100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-03-18 09:30:00 cancel_time=None finish_time=2015-03-18 09:30:00 comment= error=)
+2015-03-19 09:30:00 - INFO  - order StockOrder(entrust_id=1795934605 security=510300.XSHG mode=OrderAmount: _amount=136000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-03-19 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.818, amount:136000, commission: 103.84960000000001
+2015-03-19 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934605 security=510300.XSHG mode=OrderAmount: _amount=136000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-03-19 09:30:00 cancel_time=None finish_time=2015-03-19 09:30:00 comment= error=)
+2015-06-29 09:30:00 - INFO  - order StockOrder(entrust_id=1795934606 security=510300.XSHG mode=OrderAmount: _amount=-282100 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-06-29 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 4.441, amount:282100, commission: 250.56122
+2015-06-29 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934606 security=510300.XSHG mode=OrderAmount: _amount=-282100 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-06-29 09:30:00 cancel_time=None finish_time=2015-06-29 09:30:00 comment= error=)
+2015-06-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-06-29 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2015-03-18|exit_dt=2015-06-29|bars=70|stage=2|ret_pct=17.45|reason=CHANDELIER_NORMAL|net_ret_pct=17.4498762917|pnl_cny=186095.88950000|buy_cost=1066459.64928000|sell_net=1252555.53878000|adj_fill_ret_pct=17.49686564
+2015-06-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-07-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-08-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-09-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-10-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-11-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-11-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-11-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-11-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-11-05 09:30:00 - INFO  - order StockOrder(entrust_id=1795934607 security=510300.XSHG mode=OrderAmount: _amount=121300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-11-05 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.698, amount:121300, commission: 89.71348
+2015-11-05 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934607 security=510300.XSHG mode=OrderAmount: _amount=121300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-11-05 09:30:00 cancel_time=None finish_time=2015-11-05 09:30:00 comment= error=)
+2015-11-09 09:30:00 - INFO  - order StockOrder(entrust_id=1795934608 security=510300.XSHG mode=OrderAmount: _amount=113300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-11-09 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.852, amount:113300, commission: 87.28632
+2015-11-09 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934608 security=510300.XSHG mode=OrderAmount: _amount=113300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2015-11-09 09:30:00 cancel_time=None finish_time=2015-11-09 09:30:00 comment= error=)
+2015-12-17 09:30:00 - INFO  - order StockOrder(entrust_id=1795934609 security=510300.XSHG mode=OrderAmount: _amount=-234600 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-12-17 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.757, amount:234600, commission: 176.27844000000002
+2015-12-17 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934609 security=510300.XSHG mode=OrderAmount: _amount=-234600 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2015-12-17 09:30:00 cancel_time=None finish_time=2015-12-17 09:30:00 comment= error=)
+2015-12-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-17 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2015-11-05|exit_dt=2015-12-17|bars=30|stage=2|ret_pct=-0.45|reason=BREAKEVEN_LOCK|net_ret_pct=-0.4473774979|pnl_cny=-3960.07824000|buy_cost=885175.99980000|sell_net=881215.92156000|adj_fill_ret_pct=-0.40754848
+2015-12-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2015-12-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-01-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-02-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-03-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-04-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-05-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-06-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-07 09:30:00 - INFO  - order StockOrder(entrust_id=1795934610 security=510300.XSHG mode=OrderAmount: _amount=217500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-07-07 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.233, amount:217500, commission: 140.6355
+2016-07-07 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934610 security=510300.XSHG mode=OrderAmount: _amount=217500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-07-07 09:30:00 cancel_time=None finish_time=2016-07-07 09:30:00 comment= error=)
+2016-07-13 09:30:00 - INFO  - order StockOrder(entrust_id=1795934611 security=510300.XSHG mode=OrderAmount: _amount=211300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-07-13 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.322, amount:211300, commission: 140.38772
+2016-07-13 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934611 security=510300.XSHG mode=OrderAmount: _amount=211300 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-07-13 09:30:00 cancel_time=None finish_time=2016-07-13 09:30:00 comment= error=)
+2016-07-25 09:30:00 - INFO  - order StockOrder(entrust_id=1795934612 security=510300.XSHG mode=OrderAmount: _amount=-428800 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-07-25 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.271, amount:428800, commission: 280.52096
+2016-07-25 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934612 security=510300.XSHG mode=OrderAmount: _amount=-428800 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-07-25 09:30:00 cancel_time=None finish_time=2016-07-25 09:30:00 comment= error=)
+2016-07-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-25 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2016-07-07|exit_dt=2016-07-25|bars=12|stage=2|ret_pct=-0.22|reason=BREAKEVEN_LOCK|net_ret_pct=-0.2186459705|pnl_cny=-3072.84418000|buy_cost=1405397.12322000|sell_net=1402324.27904000|adj_fill_ret_pct=-0.17872544
+2016-07-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-07-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-15 09:30:00 - INFO  - order StockOrder(entrust_id=1795934613 security=510300.XSHG mode=OrderAmount: _amount=209000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-08-15 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.357, amount:209000, commission: 140.3226
+2016-08-15 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934613 security=510300.XSHG mode=OrderAmount: _amount=209000 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-08-15 09:30:00 cancel_time=None finish_time=2016-08-15 09:30:00 comment= error=)
+2016-08-16 09:30:00 - INFO  - order StockOrder(entrust_id=1795934614 security=510300.XSHG mode=OrderAmount: _amount=202500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-08-16 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.459, amount:202500, commission: 140.08950000000002
+2016-08-16 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934614 security=510300.XSHG mode=OrderAmount: _amount=202500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-08-16 09:30:00 cancel_time=None finish_time=2016-08-16 09:30:00 comment= error=)
+2016-08-23 09:30:00 - INFO  - order StockOrder(entrust_id=1795934615 security=510300.XSHG mode=OrderAmount: _amount=-411500 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-08-23 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.394, amount:411500, commission: 279.32620000000003
+2016-08-23 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934615 security=510300.XSHG mode=OrderAmount: _amount=-411500 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-08-23 09:30:00 cancel_time=None finish_time=2016-08-23 09:30:00 comment= error=)
+2016-08-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-23 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2016-08-15|exit_dt=2016-08-23|bars=6|stage=2|ret_pct=-0.43|reason=BREAKEVEN_LOCK|net_ret_pct=-0.4270886094|pnl_cny=-5989.23830000|buy_cost=1402340.91210000|sell_net=1396351.67380000|adj_fill_ret_pct=-0.38725148
+2016-08-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-08-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-09-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-10-25 09:30:00 - INFO  - order StockOrder(entrust_id=1795934616 security=510300.XSHG mode=OrderAmount: _amount=203500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-10-25 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.434, amount:203500, commission: 139.7638
+2016-10-25 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934616 security=510300.XSHG mode=OrderAmount: _amount=203500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-10-25 09:30:00 cancel_time=None finish_time=2016-10-25 09:30:00 comment= error=)
+2016-11-14 09:30:00 - INFO  - order StockOrder(entrust_id=1795934617 security=510300.XSHG mode=OrderAmount: _amount=200500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-11-14 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.478, amount:200500, commission: 139.4678
+2016-11-14 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934617 security=510300.XSHG mode=OrderAmount: _amount=200500 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2016-11-14 09:30:00 cancel_time=None finish_time=2016-11-14 09:30:00 comment= error=)
+2016-12-13 09:30:00 - INFO  - order StockOrder(entrust_id=1795934618 security=510300.XSHG mode=OrderAmount: _amount=-404000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-12-13 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.45, amount:404000, commission: 278.76
+2016-12-13 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934618 security=510300.XSHG mode=OrderAmount: _amount=-404000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2016-12-13 09:30:00 cancel_time=None finish_time=2016-12-13 09:30:00 comment= error=)
+2016-12-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-13 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2016-10-25|exit_dt=2016-12-13|bars=35|stage=2|ret_pct=-0.21|reason=CHANDELIER_NORMAL|net_ret_pct=-0.2088165178|pnl_cny=-2915.99160000|buy_cost=1396437.23160000|sell_net=1393521.24000000|adj_fill_ret_pct=-0.16889206
+2016-12-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2016-12-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-01-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-02-14 09:30:00 - INFO  - order StockOrder(entrust_id=1795934619 security=510300.XSHG mode=OrderAmount: _amount=203100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-02-14 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.433, amount:203100, commission: 139.44845999999998
+2017-02-14 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934619 security=510300.XSHG mode=OrderAmount: _amount=203100 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-02-14 09:30:00 cancel_time=None finish_time=2017-02-14 09:30:00 comment= error=)
+2017-02-21 09:30:00 - INFO  - order StockOrder(entrust_id=1795934620 security=510300.XSHG mode=OrderAmount: _amount=200200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-02-21 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.476, amount:200200, commission: 139.17904
+2017-02-21 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934620 security=510300.XSHG mode=OrderAmount: _amount=200200 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-02-21 09:30:00 cancel_time=None finish_time=2017-02-21 09:30:00 comment= error=)
+2017-04-20 09:30:00 - INFO  - order StockOrder(entrust_id=1795934621 security=510300.XSHG mode=OrderAmount: _amount=-403300 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2017-04-20 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.434, amount:403300, commission: 276.98644
+2017-04-20 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934621 security=510300.XSHG mode=OrderAmount: _amount=-403300 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2017-04-20 09:30:00 cancel_time=None finish_time=2017-04-20 09:30:00 comment= error=)
+2017-04-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-20 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2017-02-14|exit_dt=2017-04-20|bars=45|stage=2|ret_pct=-0.63|reason=BREAKEVEN_LOCK|net_ret_pct=-0.6287363672|pnl_cny=-8760.91394000|buy_cost=1393416.12750000|sell_net=1384655.21356000|adj_fill_ret_pct=-0.58897991
+2017-04-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-04-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-05-26 09:30:00 - INFO  - order StockOrder(entrust_id=1795934622 security=510300.XSHG mode=OrderAmount: _amount=198600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-05-26 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.489, amount:198600, commission: 138.58308000000002
+2017-05-26 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934622 security=510300.XSHG mode=OrderAmount: _amount=198600 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-05-26 09:30:00 cancel_time=None finish_time=2017-05-26 09:30:00 comment= error=)
+2017-06-08 09:30:00 - INFO  - order StockOrder(entrust_id=1795934623 security=510300.XSHG mode=OrderAmount: _amount=195400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-06-08 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 3.54, amount:195400, commission: 138.3432
+2017-06-08 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934623 security=510300.XSHG mode=OrderAmount: _amount=195400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2017-06-08 09:30:00 cancel_time=None finish_time=2017-06-08 09:30:00 comment= error=)
+2017-11-28 09:30:00 - INFO  - order StockOrder(entrust_id=1795934624 security=510300.XSHG mode=OrderAmount: _amount=-394000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2017-11-28 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 4.079, amount:394000, commission: 321.4252
+2017-11-28 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934624 security=510300.XSHG mode=OrderAmount: _amount=-394000 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2017-11-28 09:30:00 cancel_time=None finish_time=2017-11-28 09:30:00 comment= error=)
+2017-11-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-11-28 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2017-05-26|exit_dt=2017-11-28|bars=125|stage=2|ret_pct=16.02|reason=CHANDELIER_NORMAL|net_ret_pct=16.0224503174|pnl_cny=221896.24852000|buy_cost=1384908.32628000|sell_net=1606804.57480000|adj_fill_ret_pct=16.06886858
+2017-11-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-11-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2017-12-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-23 09:30:00 - INFO  - order StockOrder(entrust_id=1795934625 security=510300.XSHG mode=OrderAmount: _amount=184400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2018-01-23 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 4.355, amount:184400, commission: 160.61240000000004
+2018-01-23 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934625 security=510300.XSHG mode=OrderAmount: _amount=184400 style=MarketOrderStyle: _limit_price=0.0 side=long action=open margin=False entrust_time=2018-01-23 09:30:00 cancel_time=None finish_time=2018-01-23 09:30:00 comment= error=)
+2018-01-30 09:30:00 - INFO  - order StockOrder(entrust_id=1795934626 security=510300.XSHG mode=OrderAmount: _amount=-184400 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2018-01-30 09:30:00 cancel_time=None finish_time=None comment= error=) trade price: 4.29, amount:184400, commission: 158.2152
+2018-01-30 09:30:00 - INFO  - 订单已委托：StockOrder(entrust_id=1795934626 security=510300.XSHG mode=OrderAmount: _amount=-184400 style=MarketOrderStyle: _limit_price=0.0 side=long action=close margin=False entrust_time=2018-01-30 09:30:00 cancel_time=None finish_time=2018-01-30 09:30:00 comment= error=)
+2018-01-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-01-30 09:30:00 - INFO  - CAMPAIGN_EXIT|gid=8|code=510300.XSHG|entry_dt=2018-01-23|exit_dt=2018-01-30|bars=5|stage=1|ret_pct=-1.53|reason=CHANDELIER_CLIMAX|net_ret_pct=-1.5319324195|pnl_cny=-12304.82760000|buy_cost=803222.61240000|sell_net=790917.78480000|adj_fill_ret_pct=-1.49253731
+2018-01-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-02-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-03-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-04-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-05-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-06-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-18 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-19 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-25 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-26 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-07-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-01 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-02 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-08 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-09 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-15 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-16 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-20 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-21 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-22 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-23 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-24 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-27 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-28 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-29 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-30 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-08-31 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-03 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-04 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-05 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-06 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-07 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-10 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-11 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-12 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-13 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-14 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0
+2018-09-17 09:30:00 - WARNING - Security(code=510300.XSHG) 在 positions 中不存在, 为了保持兼容, 我们返回空的 Position 对象, amount/price/avg_cost/acc_avg_cost 都是 0

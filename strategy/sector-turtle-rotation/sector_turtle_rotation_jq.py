@@ -487,24 +487,24 @@ def on_strategy_end(context):
         by_etf.setdefault((c['code'], c['name']), []).append(c)
 
     log.info('--- [1] 按离场原因拆解 ---')
-    for r, items in sorted(by_reason.items(), key=lambda x: -sum(i['pnl'] for i in x[1])):
-        wins = sum(1 for i in items if i['pnl'] > 0)
-        tot_pnl = sum(i['pnl'] for i in items)
+    for r, items in sorted(by_reason.items(), key=lambda x: -sum([i['pnl'] for i in x[1]])):
+        wins = sum([1 for i in items if i['pnl'] > 0])
+        tot_pnl = sum([i['pnl'] for i in items])
         avg_ret = float(np.mean([i['ret_pct'] for i in items]))
         log.info('  %-12s | 笔数: %3d | 胜率: %5.1f%% | 笔均涨跌: %+6.2f%% | 净盈亏: %+10.1f 元'
                  % (r, len(items), 100.0 * wins / len(items), avg_ret, tot_pnl))
 
     log.info('--- [2] 按五大行业簇拆解 ---')
-    for cl, items in sorted(by_cluster.items(), key=lambda x: -sum(i['pnl'] for i in x[1])):
-        wins = sum(1 for i in items if i['pnl'] > 0)
-        tot_pnl = sum(i['pnl'] for i in items)
+    for cl, items in sorted(by_cluster.items(), key=lambda x: -sum([i['pnl'] for i in x[1]])):
+        wins = sum([1 for i in items if i['pnl'] > 0])
+        tot_pnl = sum([i['pnl'] for i in items])
         log.info('  %-10s | 笔数: %3d | 胜率: %5.1f%% | 净盈亏: %+10.1f 元'
                  % (cl, len(items), 100.0 * wins / len(items), tot_pnl))
 
     log.info('--- [3] 按具体行业 ETF 拆解 ---')
-    for (code, name), items in sorted(by_etf.items(), key=lambda x: -sum(i['pnl'] for i in x[1])):
-        wins = sum(1 for i in items if i['pnl'] > 0)
-        tot_pnl = sum(i['pnl'] for i in items)
-        max_ret = max(i['ret_pct'] for i in items)
+    for (code, name), items in sorted(by_etf.items(), key=lambda x: -sum([i['pnl'] for i in x[1]])):
+        wins = sum([1 for i in items if i['pnl'] > 0])
+        tot_pnl = sum([i['pnl'] for i in items])
+        max_ret = max([i['ret_pct'] for i in items])
         log.info('  %s(%s) | 笔数: %2d | 胜: %2d | 最大单笔标的收益: %+6.2f%% | 净盈亏: %+9.1f 元'
                  % (name, code, len(items), wins, max_ret, tot_pnl))

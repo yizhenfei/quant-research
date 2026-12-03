@@ -1,3 +1,4 @@
+# jq_lint: allow-intraday
 import builtins
 import calendar
 import datetime as dt

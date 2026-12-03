@@ -1,0 +1,113 @@
+=== 日志输出 ===
+2019-01-02 09:00:00 - INFO  - WHITELIST 2019-01-02 20
+2019-02-01 09:00:00 - INFO  - WHITELIST 2019-02-01 45
+2019-03-01 09:00:00 - INFO  - WHITELIST 2019-03-01 41
+2019-04-01 09:00:00 - INFO  - WHITELIST 2019-04-01 23
+2019-05-06 09:00:00 - INFO  - WHITELIST 2019-05-06 0
+2019-06-03 09:00:00 - INFO  - WHITELIST 2019-06-03 8
+2019-07-01 09:00:00 - INFO  - WHITELIST 2019-07-01 15
+2019-08-01 09:00:00 - INFO  - WHITELIST 2019-08-01 27
+2019-09-02 09:00:00 - INFO  - WHITELIST 2019-09-02 19
+2019-10-08 09:00:00 - INFO  - WHITELIST 2019-10-08 46
+2019-11-01 09:00:00 - INFO  - WHITELIST 2019-11-01 9
+2019-12-02 09:00:00 - INFO  - WHITELIST 2019-12-02 42
+2020-01-02 09:00:00 - INFO  - WHITELIST 2020-01-02 39
+2020-02-03 09:00:00 - INFO  - WHITELIST 2020-02-03 42
+2020-02-11 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;冀东水泥&quot;, &quot;entry_date&quot;: &quot;2020-02-06&quot;, &quot;entry_signal_low&quot;: 14.03, &quot;entry_price&quot;: 14.28, &quot;tp_basis&quot;: 14.28, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 21800, &quot;cost&quot;: 311350.6956, &quot;sold&quot;: 21800, &quot;gross&quot;: 339862.0, &quot;net&quot;: 339641.0897, &quot;code&quot;: &quot;000401.XSHE&quot;, &quot;exit_date&quot;: &quot;2020-02-11&quot;, &quot;exit_price&quot;: 15.59, &quot;net_return&quot;: 0.090863436310884, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 3}
+2020-03-02 09:00:00 - INFO  - WHITELIST 2020-03-02 20
+2020-03-26 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;陕西煤业&quot;, &quot;entry_date&quot;: &quot;2020-03-23&quot;, &quot;entry_signal_low&quot;: 6.87, &quot;entry_price&quot;: 6.83, &quot;tp_basis&quot;: 6.83, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 46200, &quot;cost&quot;: 315593.3319, &quot;sold&quot;: 46200, &quot;gross&quot;: 338184.0, &quot;net&quot;: 337964.1804, &quot;code&quot;: &quot;601225.XSHG&quot;, &quot;exit_date&quot;: &quot;2020-03-26&quot;, &quot;exit_price&quot;: 7.32, &quot;net_return&quot;: 0.0708850480627028, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 3}
+2020-03-26 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;水井坊&quot;, &quot;entry_date&quot;: &quot;2020-03-25&quot;, &quot;entry_signal_low&quot;: 39.27, &quot;entry_price&quot;: 41.26, &quot;tp_basis&quot;: 41.26, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 7700, &quot;cost&quot;: 317749.6553, &quot;sold&quot;: 7700, &quot;gross&quot;: 320166.0, &quot;net&quot;: 319957.8921, &quot;code&quot;: &quot;600779.XSHG&quot;, &quot;exit_date&quot;: &quot;2020-03-26&quot;, &quot;exit_price&quot;: 41.58, &quot;net_return&quot;: 0.006949611945023637, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 1}
+2020-04-01 09:00:00 - INFO  - WHITELIST 2020-04-01 4
+2020-04-08 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;顾家家居&quot;, &quot;entry_date&quot;: &quot;2020-03-25&quot;, &quot;entry_signal_low&quot;: 34.4, &quot;entry_price&quot;: 36.02, &quot;tp_basis&quot;: 36.02, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 8800, &quot;cost&quot;: 317023.5464, &quot;sold&quot;: 8800, &quot;gross&quot;: 326040.0, &quot;net&quot;: 325828.07399999996, &quot;code&quot;: &quot;603816.XSHG&quot;, &quot;exit_date&quot;: &quot;2020-04-08&quot;, &quot;exit_price&quot;: 37.05, &quot;net_return&quot;: 0.027772472108084312, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 9}
+2020-04-09 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;宝丰能源&quot;, &quot;entry_date&quot;: &quot;2020-03-25&quot;, &quot;entry_signal_low&quot;: 8.36, &quot;entry_price&quot;: 8.69, &quot;tp_basis&quot;: 8.69, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 36700, &quot;cost&quot;: 318970.83845, &quot;sold&quot;: 36700, &quot;gross&quot;: 319657.00000000006, &quot;net&quot;: 319449.2229500001, &quot;code&quot;: &quot;600989.XSHG&quot;, &quot;exit_date&quot;: &quot;2020-04-09&quot;, &quot;exit_price&quot;: 8.71, &quot;net_return&quot;: 0.0014997750337453208, &quot;reason&quot;: &quot;TIME_10D&quot;, &quot;days&quot;: 10}
+2020-05-06 09:00:00 - INFO  - WHITELIST 2020-05-06 0
+2020-06-01 09:00:00 - INFO  - WHITELIST 2020-06-01 5
+2020-07-01 09:00:00 - INFO  - WHITELIST 2020-07-01 14
+2020-08-03 09:00:00 - INFO  - WHITELIST 2020-08-03 7
+2020-09-01 09:00:00 - INFO  - WHITELIST 2020-09-01 4
+2020-10-09 09:00:00 - INFO  - WHITELIST 2020-10-09 10
+2020-11-02 09:00:00 - INFO  - WHITELIST 2020-11-02 6
+2020-12-01 09:00:00 - INFO  - WHITELIST 2020-12-01 24
+2021-01-04 09:00:00 - INFO  - WHITELIST 2021-01-04 22
+2021-02-01 09:00:00 - INFO  - WHITELIST 2021-02-01 15
+2021-03-01 09:00:00 - INFO  - WHITELIST 2021-03-01 12
+2021-04-01 09:00:00 - INFO  - WHITELIST 2021-04-01 7
+2021-05-06 09:00:00 - INFO  - WHITELIST 2021-05-06 3
+2021-06-01 09:00:00 - INFO  - WHITELIST 2021-06-01 21
+2021-07-01 09:00:00 - INFO  - WHITELIST 2021-07-01 31
+2021-07-29 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;领益智造&quot;, &quot;entry_date&quot;: &quot;2021-07-21&quot;, &quot;entry_signal_low&quot;: 7.19, &quot;entry_price&quot;: 7.32, &quot;tp_basis&quot;: 7.32, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 44200, &quot;cost&quot;: 323592.5316, &quot;sold&quot;: 44200, &quot;gross&quot;: 301886.0, &quot;net&quot;: 301689.7741, &quot;code&quot;: &quot;002600.XSHE&quot;, &quot;exit_date&quot;: &quot;2021-07-29&quot;, &quot;exit_price&quot;: 6.83, &quot;net_return&quot;: -0.06768622684739367, &quot;reason&quot;: &quot;SL_CUT&quot;, &quot;days&quot;: 6}
+2021-08-02 09:00:00 - INFO  - WHITELIST 2021-08-02 26
+2021-09-01 09:00:00 - INFO  - WHITELIST 2021-09-01 12
+2021-10-08 09:00:00 - INFO  - WHITELIST 2021-10-08 17
+2021-11-01 09:00:00 - INFO  - WHITELIST 2021-11-01 7
+2021-12-01 09:00:00 - INFO  - WHITELIST 2021-12-01 17
+2022-01-04 09:00:00 - INFO  - WHITELIST 2022-01-04 32
+2022-02-07 09:00:00 - INFO  - WHITELIST 2022-02-07 38
+2022-02-14 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;甘李药业&quot;, &quot;entry_date&quot;: &quot;2022-01-27&quot;, &quot;entry_signal_low&quot;: 60.0, &quot;entry_price&quot;: 61.0, &quot;tp_basis&quot;: 61.0, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 5400, &quot;cost&quot;: 329449.41, &quot;sold&quot;: 5400, &quot;gross&quot;: 313038.0, &quot;net&quot;: 312834.52530000004, &quot;code&quot;: &quot;603087.XSHG&quot;, &quot;exit_date&quot;: &quot;2022-02-14&quot;, &quot;exit_price&quot;: 57.97, &quot;net_return&quot;: -0.050432279420381865, &quot;reason&quot;: &quot;SL_CUT&quot;, &quot;days&quot;: 7}
+2022-03-01 09:00:00 - INFO  - WHITELIST 2022-03-01 38
+2022-03-23 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;天山铝业&quot;, &quot;entry_date&quot;: &quot;2022-03-21&quot;, &quot;entry_signal_low&quot;: 7.58, &quot;entry_price&quot;: 7.95, &quot;tp_basis&quot;: 7.95, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 41100, &quot;cost&quot;: 326794.01175, &quot;sold&quot;: 41100, &quot;gross&quot;: 331266.0, &quot;net&quot;: 331050.67710000003, &quot;code&quot;: &quot;002532.XSHE&quot;, &quot;exit_date&quot;: &quot;2022-03-23&quot;, &quot;exit_price&quot;: 8.06, &quot;net_return&quot;: 0.013025530447162481, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 2}
+2022-03-28 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;视源股份&quot;, &quot;entry_date&quot;: &quot;2022-03-22&quot;, &quot;entry_signal_low&quot;: 69.15, &quot;entry_price&quot;: 71.25, &quot;tp_basis&quot;: 71.25, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 4500, &quot;cost&quot;: 320673.09375, &quot;sold&quot;: 4500, &quot;gross&quot;: 295515.0, &quot;net&quot;: 295322.91525, &quot;code&quot;: &quot;002841.XSHE&quot;, &quot;exit_date&quot;: &quot;2022-03-28&quot;, &quot;exit_price&quot;: 65.67, &quot;net_return&quot;: -0.07905302625658772, &quot;reason&quot;: &quot;SL_CUT&quot;, &quot;days&quot;: 4}
+2022-04-01 09:00:00 - INFO  - WHITELIST 2022-04-01 20
+2022-04-01 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;大中矿业&quot;, &quot;entry_date&quot;: &quot;2022-03-18&quot;, &quot;entry_signal_low&quot;: 12.99, &quot;entry_price&quot;: 13.1, &quot;tp_basis&quot;: 13.1, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 24900, &quot;cost&quot;: 326238.9285, &quot;sold&quot;: 24900, &quot;gross&quot;: 323949.0, &quot;net&quot;: 323738.43315, &quot;code&quot;: &quot;001203.XSHE&quot;, &quot;exit_date&quot;: &quot;2022-04-01&quot;, &quot;exit_price&quot;: 13.01, &quot;net_return&quot;: -0.007664613666728548, &quot;reason&quot;: &quot;TIME_10D&quot;, &quot;days&quot;: 10}
+2022-05-05 09:00:00 - INFO  - WHITELIST 2022-05-05 2
+2022-06-01 09:00:00 - INFO  - WHITELIST 2022-06-01 5
+2022-07-01 09:00:00 - INFO  - WHITELIST 2022-07-01 7
+2022-08-01 09:00:00 - INFO  - WHITELIST 2022-08-01 28
+2022-09-01 09:00:00 - INFO  - WHITELIST 2022-09-01 12
+2022-10-10 09:00:00 - INFO  - WHITELIST 2022-10-10 44
+2022-11-01 09:00:00 - INFO  - WHITELIST 2022-11-01 6
+2022-12-01 09:00:00 - INFO  - WHITELIST 2022-12-01 27
+2023-01-03 09:00:00 - INFO  - WHITELIST 2023-01-03 39
+2023-02-01 09:00:00 - INFO  - WHITELIST 2023-02-01 50
+2023-03-01 09:00:00 - INFO  - WHITELIST 2023-03-01 61
+2023-04-03 09:00:00 - INFO  - WHITELIST 2023-04-03 44
+2023-05-04 09:00:00 - INFO  - WHITELIST 2023-05-04 18
+2023-06-01 09:00:00 - INFO  - WHITELIST 2023-06-01 47
+2023-07-03 09:00:00 - INFO  - WHITELIST 2023-07-03 48
+2023-08-01 09:00:00 - INFO  - WHITELIST 2023-08-01 52
+2023-09-01 09:00:00 - INFO  - WHITELIST 2023-09-01 29
+2023-10-09 09:00:00 - INFO  - WHITELIST 2023-10-09 67
+2023-11-01 09:00:00 - INFO  - WHITELIST 2023-11-01 10
+2023-12-01 09:00:00 - INFO  - WHITELIST 2023-12-01 59
+2024-01-02 09:00:00 - INFO  - WHITELIST 2024-01-02 58
+2024-01-26 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;七一二&quot;, &quot;entry_date&quot;: &quot;2024-01-24&quot;, &quot;entry_signal_low&quot;: 25.02, &quot;entry_price&quot;: 25.69, &quot;tp_basis&quot;: 25.69, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 13200, &quot;cost&quot;: 339158.8662, &quot;sold&quot;: 13200, &quot;gross&quot;: 369864.0, &quot;net&quot;: 369623.5884, &quot;code&quot;: &quot;603712.XSHG&quot;, &quot;exit_date&quot;: &quot;2024-01-26&quot;, &quot;exit_price&quot;: 28.02, &quot;net_return&quot;: 0.08982434261952976, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 2}
+2024-02-01 09:00:00 - INFO  - WHITELIST 2024-02-01 59
+2024-03-01 09:00:00 - INFO  - WHITELIST 2024-03-01 43
+2024-04-01 09:00:00 - INFO  - WHITELIST 2024-04-01 37
+2024-05-06 09:00:00 - INFO  - WHITELIST 2024-05-06 6
+2024-06-03 09:00:00 - INFO  - WHITELIST 2024-06-03 36
+2024-07-01 09:00:00 - INFO  - WHITELIST 2024-07-01 43
+2024-08-01 09:00:00 - INFO  - WHITELIST 2024-08-01 45
+2024-09-02 09:00:00 - INFO  - WHITELIST 2024-09-02 29
+2024-10-08 09:00:00 - INFO  - WHITELIST 2024-10-08 27
+2024-11-01 09:00:00 - INFO  - WHITELIST 2024-11-01 4
+2024-12-02 09:00:00 - INFO  - WHITELIST 2024-12-02 14
+2025-01-02 09:00:00 - INFO  - WHITELIST 2025-01-02 46
+2025-02-05 09:00:00 - INFO  - WHITELIST 2025-02-05 65
+2025-03-03 09:00:00 - INFO  - WHITELIST 2025-03-03 62
+2025-04-01 09:00:00 - INFO  - WHITELIST 2025-04-01 48
+2025-05-06 09:00:00 - INFO  - WHITELIST 2025-05-06 9
+2025-06-03 09:00:00 - INFO  - WHITELIST 2025-06-03 41
+2025-07-01 09:00:00 - INFO  - WHITELIST 2025-07-01 48
+2025-08-01 09:00:00 - INFO  - WHITELIST 2025-08-01 61
+2025-09-01 09:00:00 - INFO  - WHITELIST 2025-09-01 31
+2025-10-09 09:00:00 - INFO  - WHITELIST 2025-10-09 47
+2025-11-03 09:00:00 - INFO  - WHITELIST 2025-11-03 7
+2025-12-01 09:00:00 - INFO  - WHITELIST 2025-12-01 38
+2026-01-05 09:00:00 - INFO  - WHITELIST 2026-01-05 48
+2026-02-02 09:00:00 - INFO  - WHITELIST 2026-02-02 53
+2026-03-02 09:00:00 - INFO  - WHITELIST 2026-03-02 52
+2026-04-01 09:00:00 - INFO  - WHITELIST 2026-04-01 31
+2026-04-01 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;宗申动力&quot;, &quot;entry_date&quot;: &quot;2026-03-25&quot;, &quot;entry_signal_low&quot;: 18.62, &quot;entry_price&quot;: 19.07, &quot;tp_basis&quot;: 19.07, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 19200, &quot;cost&quot;: 366198.9216, &quot;sold&quot;: 19200, &quot;gross&quot;: 380735.99999999994, &quot;net&quot;: 380488.5215999999, &quot;code&quot;: &quot;001696.XSHE&quot;, &quot;exit_date&quot;: &quot;2026-04-01&quot;, &quot;exit_price&quot;: 19.83, &quot;net_return&quot;: 0.03902141474793441, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 5}
+2026-04-09 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;威胜信息&quot;, &quot;entry_date&quot;: &quot;2026-03-25&quot;, &quot;entry_signal_low&quot;: 35.49, &quot;entry_price&quot;: 37.24, &quot;tp_basis&quot;: 37.24, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 9878, &quot;cost&quot;: 367911.898508, &quot;sold&quot;: 9878, &quot;gross&quot;: 367264.04, &quot;net&quot;: 367025.31837399997, &quot;code&quot;: &quot;688100.XSHG&quot;, &quot;exit_date&quot;: &quot;2026-04-09&quot;, &quot;exit_price&quot;: 37.18, &quot;net_return&quot;: -0.002409762058784737, &quot;reason&quot;: &quot;TIME_10D&quot;, &quot;days&quot;: 10}
+2026-05-06 09:00:00 - INFO  - WHITELIST 2026-05-06 5
+2026-06-01 09:00:00 - INFO  - WHITELIST 2026-06-01 26
+2026-06-18 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;伯特利&quot;, &quot;entry_date&quot;: &quot;2026-06-15&quot;, &quot;entry_signal_low&quot;: 26.11, &quot;entry_price&quot;: 27.55, &quot;tp_basis&quot;: 27.55, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 13400, &quot;cost&quot;: 369225.3755, &quot;sold&quot;: 13400, &quot;gross&quot;: 385786.0, &quot;net&quot;: 385535.2391, &quot;code&quot;: &quot;603596.XSHG&quot;, &quot;exit_date&quot;: &quot;2026-06-18&quot;, &quot;exit_price&quot;: 28.79, &quot;net_return&quot;: 0.04417319253291674, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 3}
+2026-07-01 09:00:00 - INFO  - WHITELIST 2026-07-01 21
+2026-07-02 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;珀莱雅&quot;, &quot;entry_date&quot;: &quot;2026-06-29&quot;, &quot;entry_signal_low&quot;: 54.91, &quot;entry_price&quot;: 56.43, &quot;tp_basis&quot;: 56.43, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 6600, &quot;cost&quot;: 372493.8657, &quot;sold&quot;: 6600, &quot;gross&quot;: 399366.0, &quot;net&quot;: 399106.41209999996, &quot;code&quot;: &quot;603605.XSHG&quot;, &quot;exit_date&quot;: &quot;2026-07-02&quot;, &quot;exit_price&quot;: 60.51, &quot;net_return&quot;: 0.07144425412211541, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 3}
+2026-07-03 09:30:00 - INFO  - TRADE {&quot;name&quot;: &quot;陕西煤业&quot;, &quot;entry_date&quot;: &quot;2026-06-30&quot;, &quot;entry_signal_low&quot;: 20.55, &quot;entry_price&quot;: 20.93, &quot;tp_basis&quot;: 20.93, &quot;dividend&quot;: 0.0, &quot;quantity&quot;: 17800, &quot;cost&quot;: 372609.8831, &quot;sold&quot;: 17800, &quot;gross&quot;: 385904.0, &quot;net&quot;: 385653.16240000003, &quot;code&quot;: &quot;601225.XSHG&quot;, &quot;exit_date&quot;: &quot;2026-07-03&quot;, &quot;exit_price&quot;: 21.68, &quot;net_return&quot;: 0.03500518878212233, &quot;reason&quot;: &quot;TP_REVERT&quot;, &quot;days&quot;: 3}
+2026-08-03 09:00:00 - INFO  - WHITELIST 2026-08-03 19
+2026-09-01 09:00:00 - INFO  - WHITELIST 2026-09-01 5
+2026-10-08 09:00:00 - INFO  - WHITELIST 2026-10-08 30
+2026-11-02 09:00:00 - INFO  - WHITELIST 2026-11-02 14
+2026-11-27 15:30:00 - INFO  - SUMMARY {&quot;count&quot;: 16, &quot;win_rate&quot;: 0.6875, &quot;mean_net_return&quot;: 0.01770114740389654, &quot;mean_hold_days&quot;: 5.0625, &quot;TP&quot;: {&quot;count&quot;: 10, &quot;win_rate&quot;: 1.0, &quot;mean_net_return&quot;: 0.04889644916784759}, &quot;TIME_8D&quot;: {&quot;count&quot;: 0, &quot;win_rate&quot;: null, &quot;mean_net_return&quot;: null}, &quot;mean_stock_weight&quot;: 0.004196338168625554, &quot;stock_count_distribution&quot;: {&quot;0&quot;: 1860, &quot;1&quot;: 36, &quot;2&quot;: 19, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;5&quot;: 0, &quot;6&quot;: 0}, &quot;zero_stock_fraction&quot;: 0.9702660406885759}
