@@ -1,0 +1,49 @@
+{
+  "mode": "train",
+  "factor_set_id": 21,
+  "name": "r12_gru_pv10_fast",
+  "description": "R12 compute-budgeted 1-layer temporal GRU on PriceVolumeStd (16 channels) + fs21 (7 med-freq raw factors) x 10d, IcLoss, semi-annual rolling 240/40/120, seed [42], tradable-pool sample_filter",
+  "device": "auto",
+  "gru_config": {
+    "window_mode": "rolling",
+    "train_window": 240,
+    "valid_window": 40,
+    "retrain_every": 120,
+    "embargo_days": 6,
+    "label_horizon": 5,
+    "label_mode": "cs_rank",
+    "preprocess": "cs_zscore",
+    "sample_filter": {
+      "exclude_bj": false,
+      "exclude_entry_limit_up": true,
+      "exclude_st": true,
+      "exclude_star": true,
+      "exclude_suspended": true,
+      "min_avg_amount_20d_wan": 3000,
+      "min_avg_amount_pct": null,
+      "min_circ_cap_pct": null,
+      "min_circ_cap_yi": 20,
+      "min_list_days": 60,
+      "min_price": 2
+    },
+    "rank_within_filtered": true,
+    "feature_set": "price_volume_std",
+    "seq_len": 10,
+    "min_valid_steps_ratio": 0.5,
+    "gru": {
+      "hidden_size": 16,
+      "num_layers": 1,
+      "layer_norm": true,
+      "dropout": 0.1,
+      "loss": "ic_loss",
+      "epochs": 12,
+      "early_stopping_patience": 3,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "grad_clip": 1.0,
+      "days_per_batch": 16,
+      "seeds": [42],
+      "device": "auto"
+    }
+  }
+}

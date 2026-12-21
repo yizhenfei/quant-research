@@ -1,0 +1,14 @@
+[params]
+vol_win = 60
+
+[steps]
+ret1 = 'ts_ret(close, 1)'
+div_clean = 'fill_nan(max(dv_ttm, 0.0), 0.0)'
+r_div = 'fill_nan(sub(cs_rank(div_clean), 0.5), 0.0)'
+r_lowvol = 'fill_nan(sub(cs_rank(neg(ts_std(ret1, vol_win))), 0.5), 0.0)'
+r_size = 'fill_nan(sub(cs_rank(to_raw_number(circ_cap)), 0.5), 0.0)'
+r_ocf = 'fill_nan(sub(cs_rank(safe_div(fin_ocf_ttm, cap)), 0.5), 0.0)'
+bp = 'where(gt(pb, 0.0), safe_div(1.0, pb), 0.0)'
+r_bp = 'fill_nan(sub(cs_rank(bp), 0.5), 0.0)'
+r_val_q = 'mul(add(r_ocf, r_bp), 0.5)'
+output = 'add(add(r_div, r_lowvol), add(r_size, r_val_q))'

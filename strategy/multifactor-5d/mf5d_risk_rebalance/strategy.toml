@@ -1,0 +1,239 @@
+description = "Study 5 多因子5日换仓 R6 组合构建与经典风险预算策略（abi-v3，支持 inv_vol 逆波动加权、前瞻下行波动率目标控仓与指数均线趋势仓位预算）"
+market = "cn_a"
+name = "mf5d_risk_rebalance"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "主选股打分信号（公式因子或 LightGBM 组合模型）"
+required = true
+slot = "signal"
+
+[[factor_slots]]
+description = "可选中频副袖打分信号（fast_weight_pct=0 时忽略）"
+required = false
+slot = "fast"
+
+[[factor_slots]]
+description = "可选防御红利低波副袖打分信号（defense_idle_share_pct=0 时忽略）"
+required = false
+slot = "defense"
+
+[[param_specs]]
+default_value = "30"
+description = "目标持仓标的数"
+key = "top_k"
+
+[[param_specs]]
+default_value = "75"
+description = "存量持仓保留排名缓冲上限（不低于 top_k）"
+key = "hold_buffer_k"
+
+[[param_specs]]
+default_value = "5"
+description = "调仓间隔交易日数"
+key = "rebalance_days"
+
+[[param_specs]]
+default_value = "9500"
+description = "总目标仓位上限（万分比，9500 表示 95%）"
+key = "max_total_weight_bps"
+
+[[param_specs]]
+default_value = "60"
+description = "最小上市自然日数"
+key = "min_list_days"
+
+[[param_specs]]
+default_value = "3000"
+description = "20日日均成交额下限（万元，0 关闭）"
+key = "min_avg_amount_wan"
+
+[[param_specs]]
+default_value = "20"
+description = "流通市值下限（亿元，0 关闭）"
+key = "min_circ_cap_yi"
+
+[[param_specs]]
+default_value = "2.0"
+description = "收盘价下限（元，0 关闭）"
+key = "min_price_yuan"
+
+[[param_specs]]
+default_value = "1"
+description = "是否剔除科创板（1 剔除，0 保留）"
+key = "exclude_star"
+
+[[param_specs]]
+default_value = "0"
+description = "是否剔除创业板（1 剔除，0 保留）"
+key = "exclude_chinext"
+
+[[param_specs]]
+default_value = "20"
+description = "单申万一级行业最大持仓占比百分比（100 表示不限）"
+key = "max_sector_pct"
+
+[[param_specs]]
+default_value = "equal"
+description = "加权模式（equal | inv_vol）"
+key = "weight_mode"
+
+[[param_specs]]
+default_value = "000852.SH"
+description = "风险预算锚定指数代码"
+key = "risk_index"
+
+[[param_specs]]
+default_value = "0"
+description = "下行年化目标波动率百分比（0 关闭）"
+key = "vol_target_pct"
+
+[[param_specs]]
+default_value = "20"
+description = "下行波动率回看交易日数"
+key = "vol_lookback"
+
+[[param_specs]]
+default_value = "20"
+description = "波动率控仓最低保留仓位百分比"
+key = "vol_min_exposure_pct"
+
+[[param_specs]]
+default_value = "10"
+description = "波动率控仓调仓死区百分比"
+key = "vol_deadband_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "指数趋势均线窗口交易日数（0 关闭）"
+key = "trend_ma_days"
+
+[[param_specs]]
+default_value = "40"
+description = "趋势防御态目标仓位百分比"
+key = "trend_def_exposure_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "中频副袖权重百分比（0..100，0 表示仅用 signal）"
+key = "fast_weight_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "存量留任权重偏离死区（万分比，0 关闭）"
+key = "deadband_bps"
+
+[[param_specs]]
+default_value = "single"
+description = "趋势模式（single | triple_ma）"
+key = "trend_mode"
+
+[[param_specs]]
+default_value = "70"
+description = "triple_ma 站上 2/3 条均线目标仓位百分比"
+key = "triple_tier2_pct"
+
+[[param_specs]]
+default_value = "40"
+description = "triple_ma 站上 1/3 条均线目标仓位百分比"
+key = "triple_tier1_pct"
+
+[[param_specs]]
+default_value = "15"
+description = "triple_ma 站上 0/3 条均线目标仓位百分比"
+key = "triple_tier0_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "个股对风险指数滚动 Beta 上限（0 关闭）"
+key = "max_stock_beta"
+
+[[param_specs]]
+default_value = "60"
+description = "个股滚动 Beta 回看交易日数"
+key = "beta_lookback"
+
+[[param_specs]]
+default_value = "0"
+description = "策略自身净值均线风控窗口交易日数（0 关闭）"
+key = "own_eq_ma_days"
+
+[[param_specs]]
+default_value = "30"
+description = "策略自身净值低于均线时防御目标仓位百分比"
+key = "own_eq_def_pct"
+
+[[param_specs]]
+default_value = "75"
+description = "dual_ma_fast 站上 MA20 但低于 MA60（早段反转快进）目标仓位百分比"
+key = "dual_rebound_pct"
+
+[[param_specs]]
+default_value = "70"
+description = "dual_ma_fast 低于 MA20 但站上 MA60（多头回踩）目标仓位百分比"
+key = "dual_pullback_pct"
+
+[[param_specs]]
+default_value = "25"
+description = "dual_ma_fast 同时低于 MA20 与 MA60（确认空头）目标仓位百分比"
+key = "dual_bear_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "是否开启日频宏观风险预算覆盖（1 每日检查并在档位变化>=20%时按比例缩放存量仓位，选股仍严格按 rebalance_days；0 仅调仓日检查）"
+key = "daily_risk_overlay"
+
+[[param_specs]]
+default_value = "2"
+description = "日频风险覆盖模式下状态切换连续确认交易日数"
+key = "risk_confirm_days"
+
+[[param_specs]]
+default_value = "2000"
+description = "日频风险覆盖模式触发非调仓日存量缩放的最小目标仓位变化幅度（万分比，默认 2000 = 20%）"
+key = "overlay_min_delta_bps"
+
+[[param_specs]]
+default_value = "75"
+description = "death_cross_fast 低于 MA20 但未死叉（MA20>=MA60）目标仓位百分比"
+key = "dc_pullback_pct"
+
+[[param_specs]]
+default_value = "15"
+description = "death_cross_fast 死叉且跌破 MA20（close<MA20 && MA20<MA60）目标仓位百分比"
+key = "dc_bear_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "空闲防御仓位中配置防御股票袖的比例（0..100，0 表示全部留现金）"
+key = "defense_idle_share_pct"
+
+[[param_specs]]
+default_value = "25"
+description = "防御袖目标持仓数"
+key = "defense_top_k"
+
+[[param_specs]]
+default_value = "75"
+description = "防御袖存量持仓缓冲排名上限"
+key = "defense_hold_buffer_k"
+
+[[param_specs]]
+default_value = ""
+description = "防御袖门控指数代码（如 000300.SH，空串关闭）"
+key = "defense_risk_index"
+
+[[param_specs]]
+default_value = "0"
+description = "防御袖门控均线窗口交易日数（如 60，0 关闭）"
+key = "defense_trend_ma_days"
+
+[[param_specs]]
+default_value = "100"
+description = "防御袖门控指数低于均线时防御袖仓位缩放百分比（0..100）"
+key = "defense_bear_scale_pct"
+
+[[param_specs]]
+default_value = "0"
+description = "是否开启权重空间 rebalance_days 子桶日频滚动（0 定期调仓，1 日频滚动）"
+key = "staggered_rolling"

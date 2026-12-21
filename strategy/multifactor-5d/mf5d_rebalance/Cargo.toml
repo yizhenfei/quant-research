@@ -1,0 +1,13 @@
+[dependencies.qsuite-strategy-sdk]
+path = "../../../.qsuite/sdk/qsuite-strategy-sdk"
+
+[lib]
+crate-type = ["cdylib"]
+path = "strategy.rs"
+
+[package]
+edition = "2024"
+name = "qsuite-local-strategy"
+version = "0.1.0"
+
+[workspace]

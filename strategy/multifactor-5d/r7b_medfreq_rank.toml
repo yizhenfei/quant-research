@@ -1,0 +1,81 @@
+[params]
+m01_p_win = 20
+m02_p_lookback = 5
+m03_p_win = 250
+m04_p_history = 80
+m04_p_lag = 5
+m05_p_win = 30
+m06_p_lookback = 60
+m07_p_win = 40
+
+[steps]
+# m01: 15013 (elg_lg_sell_sync)
+m01_c = 'ts_corr(mf_sell_elg_amount, mf_sell_lg_amount, m01_p_win)'
+m01_neu = 'cs_ind_neutralize_industry(m01_c)'
+m01_output = 'neg(cs_rank(m01_neu))'
+c01 = 'fill_nan(sub(cs_rank(m01_output), 0.5), 0.0)'
+# m02: 56186 (pb_revenue_efficiency_gap)
+m02_valuation = 'ts_mean(pb, m02_p_lookback)'
+m02_efficiency_change = 'ts_delta(safe_div(fin_revenue_ttm, fin_total_assets), m02_p_lookback)'
+m02_score = 'add(neg(cs_rank(m02_valuation)), cs_rank(m02_efficiency_change))'
+m02_output = 'cs_ind_neutralize_industry(m02_score)'
+c02 = 'fill_nan(sub(cs_rank(m02_output), 0.5), 0.0)'
+# m03: 18359 (vwap_dev_low_cash_rich_elg_sell_drop)
+m03_d = 'cs_rank(ts_rank(ts_mean(safe_div(sub(close, vwap), vwap), 20), m03_p_win))'
+m03_c = 'cs_rank(safe_div(fin_money_cap, cap))'
+m03_s = 'safe_div(mf_sell_elg_amount, amount)'
+m03_r = 'cs_rank(safe_div(ts_mean(m03_s, 20), ts_mean(m03_s, m03_p_win)))'
+m03_output = 'cs_rank(cs_ind_neutralize_subindustry(sub(m03_c, add(m03_d, m03_r))))'
+c03 = 'fill_nan(sub(cs_rank(m03_output), 0.5), 0.0)'
+# m04: 27029 (auction_offset_excess_cancellation)
+m04_gap = 'cs_ind_neutralize_industry(sub(safe_div(open, ts_delay(close, 1)), 1))'
+m04_day = 'cs_ind_neutralize_industry(sub(safe_div(close, open), 1))'
+m04_actual = 'abs(add(m04_gap, m04_day))'
+m04_control = 'abs(add(m04_gap, ts_delay(m04_day, m04_p_lag)))'
+m04_scale = 'add(abs(m04_gap), abs(m04_day))'
+m04_excess = 'safe_div(ts_mean(sub(m04_control, m04_actual), m04_p_history), ts_mean(m04_scale, m04_p_history))'
+m04_output = 'cs_rank(cs_ind_neutralize_subindustry(m04_excess))'
+c04 = 'fill_nan(sub(cs_rank(m04_output), 0.5), 0.0)'
+# m05: 40587 (elg_flow_pb_cap_scaled)
+m05_net = 'fill_nan(sub(mf_buy_elg_amount, mf_sell_elg_amount), 0.0)'
+m05_flow = 'safe_div(m05_net, amount)'
+m05_m = 'ts_mean(m05_flow, m05_p_win)'
+m05_vr = 'cs_rank(neg(pb))'
+m05_prod = 'mul(m05_vr, m05_m)'
+m05_sc = 'safe_div(m05_prod, to_raw_number(circ_cap))'
+m05_output = '-(cs_rank(m05_sc))'
+c05 = 'fill_nan(sub(cs_rank(m05_output), 0.5), 0.0)'
+# m06: 54706 (volume_peak_range_normalization)
+m06_traded_units = 'to_raw_number(volume)'
+m06_volume_age = 'ts_argmax(m06_traded_units, m06_p_lookback)'
+m06_price_age = 'ts_argmax(close, m06_p_lookback)'
+m06_age_gap = 'sub(m06_volume_age, m06_price_age)'
+m06_range = 'safe_div(sub(high, low), close)'
+m06_range_stability = 'neg(ts_std(m06_range, m06_p_lookback))'
+m06_output = 'add(cs_rank(neg(m06_age_gap)), cs_rank(m06_range_stability))'
+c06 = 'fill_nan(sub(cs_rank(m06_output), 0.5), 0.0)'
+# m07: 48164 (true_range_expansion_day_payoff)
+m07_prev_c = 'ts_delay(close, 1)'
+m07_hl = 'sub(high, low)'
+m07_hp = 'abs(sub(high, m07_prev_c))'
+m07_lp = 'abs(sub(low, m07_prev_c))'
+m07_tr = 'max(m07_hl, max(m07_hp, m07_lp))'
+m07_tr_f = 'fill_nan(to_raw_number(m07_tr), 0)'
+m07_tr_avg = 'ts_mean(m07_tr_f, 20)'
+m07_ev = 'gt(to_raw_number(m07_tr), m07_tr_avg)'
+m07_flag = 'where(m07_ev, 1.0, 0.0)'
+m07_r1 = 'ts_ret(close, 1)'
+m07_ret_ev = 'where(m07_ev, m07_r1, 0)'
+m07_num = 'ts_mean(m07_ret_ev, m07_p_win)'
+m07_den = 'ts_mean(m07_flag, m07_p_win)'
+m07_signal = 'safe_div(m07_num, add(m07_den, 0.01))'
+m07_neu = 'cs_ind_neutralize_industry(fill_nan(m07_signal, 0))'
+m07_output = '-(cs_rank(m07_neu))'
+c07 = 'fill_nan(sub(cs_rank(m07_output), 0.5), 0.0)'
+eq_s0_0 = 'add(c01, c02)'
+eq_s0_1 = 'add(c03, c04)'
+eq_s0_2 = 'add(c05, c06)'
+eq_s1_0 = 'add(eq_s0_0, eq_s0_1)'
+eq_s1_1 = 'add(eq_s0_2, c07)'
+eq_s2_0 = 'add(eq_s1_0, eq_s1_1)'
+output = 'safe_div(eq_s2_0, 7.0)'

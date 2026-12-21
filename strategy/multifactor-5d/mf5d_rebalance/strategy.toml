@@ -1,0 +1,64 @@
+description = "Study 5 多因子5日换仓 R1 等权定期调仓策略（abi-v3，对齐流动性/市值/价格/板块/行业集中度约束，无择时止损风控）"
+market = "cn_a"
+name = "mf5d_rebalance"
+source = "strategy.rs"
+
+[[factor_slots]]
+description = "主选股打分信号（公式因子或 LightGBM 组合模型）"
+required = true
+slot = "signal"
+
+[[param_specs]]
+default_value = "30"
+description = "目标持仓标的数"
+key = "top_k"
+
+[[param_specs]]
+default_value = "75"
+description = "存量持仓保留排名缓冲上限（不低于 top_k）"
+key = "hold_buffer_k"
+
+[[param_specs]]
+default_value = "5"
+description = "调仓间隔交易日数"
+key = "rebalance_days"
+
+[[param_specs]]
+default_value = "9500"
+description = "总目标仓位上限（万分比，9500 表示 95%）"
+key = "max_total_weight_bps"
+
+[[param_specs]]
+default_value = "60"
+description = "最小上市自然日数"
+key = "min_list_days"
+
+[[param_specs]]
+default_value = "3000"
+description = "20日日均成交额下限（万元，0 关闭）"
+key = "min_avg_amount_wan"
+
+[[param_specs]]
+default_value = "20"
+description = "流通市值下限（亿元，0 关闭）"
+key = "min_circ_cap_yi"
+
+[[param_specs]]
+default_value = "2.0"
+description = "收盘价下限（元，0 关闭）"
+key = "min_price_yuan"
+
+[[param_specs]]
+default_value = "1"
+description = "是否剔除科创板（1 剔除，0 保留）"
+key = "exclude_star"
+
+[[param_specs]]
+default_value = "0"
+description = "是否剔除创业板（1 剔除，0 保留）"
+key = "exclude_chinext"
+
+[[param_specs]]
+default_value = "20"
+description = "单申万一级行业最大持仓占比百分比（100 表示不限）"
+key = "max_sector_pct"
