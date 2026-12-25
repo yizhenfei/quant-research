@@ -1,0 +1,24 @@
+name = "mf_pure_alpha_hedged"
+market = "cn_a"
+source = "strategy.rs"
+description = "纯股票多因子Alpha + GRU排雷 + 双均线风格轮动 + 股指期货智能基差对冲（ABI v5，零债券零黄金）"
+
+[[factor_slots]]
+slot = "alpha"
+description = "主选股Alpha因子槽位"
+required = true
+
+[[factor_slots]]
+slot = "defensive"
+description = "纯股票高股息低波大市值防御槽位"
+required = true
+
+[[factor_slots]]
+slot = "alpha_b"
+description = "可选第二异构Alpha因子槽位（权重空间净额轧差）"
+required = false
+
+[[factor_slots]]
+slot = "veto"
+description = "可选尾部排雷一票否决因子槽位（如GRU Q5过滤）"
+required = false

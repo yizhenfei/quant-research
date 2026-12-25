@@ -1,0 +1,14 @@
+name = "mf5d_barbell"
+market = "cn_a"
+source = "strategy.rs"
+description = "双因子哑铃(高弹性Alpha + 高股息低波防御) + 国债/黄金ETF跨资产配置（ABI v5）"
+
+[[factor_slots]]
+slot = "alpha"
+description = "高弹性多因子 Alpha 槽位"
+required = true
+
+[[factor_slots]]
+slot = "defensive"
+description = "低波高股息大市值防御槽位"
+required = true

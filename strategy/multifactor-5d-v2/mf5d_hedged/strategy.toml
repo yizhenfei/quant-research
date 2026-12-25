@@ -1,0 +1,9 @@
+name = "mf5d_hedged"
+market = "cn_a"
+source = "strategy.rs"
+description = "5日错峰多因子选股 + 中金所IC股指期货Beta动态对冲策略（ABI v5）"
+
+[[factor_slots]]
+slot = "signal"
+description = "主选股打分信号（滚动因子集合成模型）"
+required = true
